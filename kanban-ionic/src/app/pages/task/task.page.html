@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="boardId() ? '/boards/' + boardId() : '/boards'" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (task(); as current) {
+  <ion-item lines="none">
+    <ion-label>
+      <p>Columna</p>
+      <h2 data-test="column-name">{{ current.column.name }}</h2>
+    </ion-label>
+    @if (current.overdue) {
+    <ion-badge color="danger" slot="end">Vencida</ion-badge>
+    }
+    <ion-button slot="end" (click)="chooseColumn()" [disabled]="columns().length < 2" data-test="move"
+      >Mover a…</ion-button
+    >
+  </ion-item>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <ion-list>
+      <ion-item>
+        <ion-input label="Título" labelPlacement="stacked" formControlName="title" [maxlength]="120"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-textarea
+          label="Descripción"
+          labelPlacement="stacked"
+          formControlName="description"
+          [autoGrow]="true"
+        ></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-select label="Prioridad" formControlName="priority">
+          @for (priority of priorities; track priority[0]) {
+          <ion-select-option [value]="priority[0]">{{ priority[1].label }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Vence" labelPlacement="stacked" type="date" formControlName="dueDate"></ion-input>
+      </ion-item>
+    </ion-list>
+    <ion-button type="submit" expand="block" [disabled]="form.invalid || form.pristine">Guardar cambios</ion-button>
+  </form>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Comentarios</ion-label>
+    </ion-list-header>
+    @for (comment of comments(); track comment.id) {
+    <ion-item data-test="comment">
+      <ion-label class="ion-text-wrap">
+        <p>{{ comment.author?.login }} · {{ comment.createdAt | date: 'dd/MM HH:mm' }}</p>
+        <h3>{{ comment.content }}</h3>
+      </ion-label>
+    </ion-item>
+    } @empty {
+    <ion-item lines="none"><ion-label color="medium">Sin comentarios</ion-label></ion-item>
+    }
+    <ion-item>
+      <ion-input
+        placeholder="Escribir un comentario"
+        [ngModel]="newComment()"
+        (ngModelChange)="newComment.set($event)"
+        [maxlength]="2000"
+      ></ion-input>
+      <ion-button slot="end" (click)="addComment()" [disabled]="!newComment().trim()">Enviar</ion-button>
+    </ion-item>
+  </ion-list>
+  }
+</ion-content>

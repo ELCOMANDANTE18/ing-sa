@@ -1,0 +1,35 @@
+/* Columnas lado a lado, con scroll horizontal */
+.lanes {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 12px;
+  min-height: 100%;
+}
+.lane {
+  flex: 0 0 min(80vw, 280px);
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 8px 0 72px;
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+  }
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  ion-card {
+    margin: 8px;
+  }
+  .title {
+    margin-bottom: 4px;
+  }
+  .empty {
+    text-align: center;
+    color: var(--ion-color-medium);
+  }
+}

@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis tableros</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    @for (board of boards(); track board.id) {
+    <ion-item [routerLink]="['/boards', board.id]" detail="true">
+      <ion-label>
+        <h2>{{ board.name }}</h2>
+        <p>{{ board.description }}</p>
+      </ion-label>
+    </ion-item>
+    } @empty {
+    <ion-item lines="none">
+      <ion-note>{{ boards() === null ? 'Cargando…' : 'No hay tableros' }}</ion-note>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>

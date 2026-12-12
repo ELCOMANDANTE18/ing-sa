@@ -18,6 +18,8 @@ export default tseslint.config(
     },
   },
   { ignores: ['src/main/docker/'] },
+  // Proyecto aparte, con su propio ESLint
+  { ignores: ['kanban-ionic/'] },
   { ignores: ['target/classes/static/', 'target/'] },
   eslint.configs.recommended,
   {

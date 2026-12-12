@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/boards" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ name() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="lanes">
+    @for (lane of lanes(); track lane.column.id) {
+    <section class="lane" data-test="lane">
+      <header>
+        <h2>{{ lane.column.name }}</h2>
+        <ion-badge [color]="lane.full ? 'danger' : 'medium'" data-test="count">
+          {{ lane.tasks.length }}{{ lane.column.wipLimit ? '/' + lane.column.wipLimit : '' }}
+        </ion-badge>
+      </header>
+
+      @for (task of lane.tasks; track task.id) {
+      <ion-card [routerLink]="['/tasks', task.id]" button="true" data-test="card">
+        <ion-card-content>
+          <p class="title">{{ task.title }}</p>
+          <ion-chip [color]="priorities[task.priority].color">{{ priorities[task.priority].label }}</ion-chip>
+          @if (task.overdue) {
+          <ion-badge color="danger">Vencida</ion-badge>
+          }
+        </ion-card-content>
+      </ion-card>
+      } @empty {
+      <p class="empty">Sin tareas</p>
+      }
+    </section>
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button [routerLink]="['/boards', boardId(), 'new-task']" aria-label="Crear tarea">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
