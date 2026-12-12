@@ -73,6 +73,12 @@ export const classInvalid = 'ng-invalid';
 
 export const classValid = 'ng-valid';
 
+Cypress.Commands.add('loginByApi', (username = 'admin', password = 'admin') => {
+  cy.request('POST', '/api/authenticate', { username, password }).then(({ body }) => {
+    window.localStorage.setItem('jhi-authenticationToken', JSON.stringify(body.id_token));
+  });
+});
+
 Cypress.Commands.add('authenticatedRequest', data => {
   const jwtToken = sessionStorage.getItem(Cypress.env('jwtStorageName'));
   const bearerToken = jwtToken && JSON.parse(jwtToken);
@@ -117,6 +123,7 @@ declare global {
     interface Chainable {
       authenticatedRequest(data): Cypress.Chainable;
       login(username: string, password: string): Cypress.Chainable;
+      loginByApi(username?: string, password?: string): Cypress.Chainable;
     }
   }
 }

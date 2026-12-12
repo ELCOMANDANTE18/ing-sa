@@ -15,6 +15,7 @@
 
 import './account';
 import './commands';
+import './kanban';
 import './navbar';
 import './entity';
 import './management';
