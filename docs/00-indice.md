@@ -9,7 +9,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 | 00   | —                                    | Repo, `.gitignore`, README, estructura                                                    | —    | ✅ hecho  |
 | 01   | C1 (12 factores) y C2 (arquitectura) | [Decisión de monolito JHipster, factores mapeados](paso-01-arquitectura-y-12-factores.md) | —    | ✅ hecho  |
 | 02   | C3 (JHipster) y OWASP                | [`kanban.jdl` generado, JWT y validaciones](paso-02-jhipster-y-seguridad.md)              | 1    | ✅ hecho  |
-| 03   | Lógica de negocio                    | RN-1..RN-6 (`move`, WIP, reordenamiento)                                                  | 1b   | pendiente |
+| 03   | Lógica de negocio                    | [RN-1..RN-6 (`move`, WIP, reordenamiento)](paso-03-logica-de-negocio.md)                  | 1b   | ✅ hecho  |
 | 04   | C4 (automatización de pruebas)       | 2+ tests unitarios propios                                                                | 2    | pendiente |
 | 05   | C5 (Cypress)                         | 3 E2E, 2 con login por API                                                                | 3    | pendiente |
 | 06   | Docker                               | Compose separado en `docker/`                                                             | 4    | pendiente |

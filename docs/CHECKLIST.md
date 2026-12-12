@@ -3,7 +3,7 @@
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
 Última revisión: 2026-12-12 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 3 de 12 pasos completos · requisitos de la cátedra: 0 de 8.
+**Resumen:** 4 de 12 pasos completos · requisitos de la cátedra: 2 de 8.
 
 ---
 
@@ -33,21 +33,21 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 | [x] | Compila y arranca con Postgres en dev (datasource por env)                            | `./mvnw` y `GET /management/health` → `UP`                                                                                                        |
 | [x] | Login admin por API                                                                   | `curl -X POST /api/authenticate` devuelve `id_token`                                                                                              |
 | [x] | Secretos fuera del código (JWT secret por variable de entorno)                        | `grep -r` no encuentra secretos en `src/main/` (salvo el certificado de desarrollo, ignorado por git; la clave de `src/test/` es solo para tests) |
-| [ ] | RN-1 `PUT /api/tasks/{id}/move`                                                       | prueba con `curl` + test                                                                                                                          |
-| [ ] | RN-2 WIP lleno → 400 `"La columna X alcanzó su límite WIP (n)"`                       | test UT-1 y E2E-3                                                                                                                                 |
-| [ ] | RN-3 posiciones consecutivas sin huecos                                               | test UT-2                                                                                                                                         |
-| [ ] | RN-4 `overdue` en `TaskDTO`                                                           | test UT-3 o respuesta de la API                                                                                                                   |
-| [ ] | RN-5 log `TASK_MOVED task= from= to= user=`                                           | aparece en logs al mover                                                                                                                          |
-| [ ] | RN-6 datos semilla: tablero "Demo" (Por hacer / En curso WIP 3 / Hecho)               | consulta a `/api/boards` tras arrancar                                                                                                            |
+| [x] | RN-1 `PUT /api/tasks/{id}/move`                                                       | prueba con `curl` + test                                                                                                                          |
+| [x] | RN-2 WIP lleno → 400 `"La columna X alcanzó su límite WIP (n)"`                       | test UT-1 y E2E-3                                                                                                                                 |
+| [x] | RN-3 posiciones consecutivas sin huecos                                               | test UT-2                                                                                                                                         |
+| [x] | RN-4 `overdue` en `TaskDTO`                                                           | test UT-3 o respuesta de la API                                                                                                                   |
+| [x] | RN-5 log `TASK_MOVED task= from= to= user=`                                           | aparece en logs al mover                                                                                                                          |
+| [x] | RN-6 datos semilla: tablero "Demo" (Por hacer / En curso WIP 3 / Hecho)               | consulta a `/api/boards` tras arrancar                                                                                                            |
 
 ### Req. 2 — Tests unitarios propios · paso 4
 
 | ✔  | Ítem                                                           | Cómo se valida                          |
 | --- | -------------------------------------------------------------- | --------------------------------------- |
-| [ ] | ≥ 2 tests propios (no generados) con JUnit 5 + Mockito         | `src/test/.../TaskMoveServiceTest.java` |
-| [ ] | UT-1 WIP lleno lanza excepción y no guarda (`verify(never())`) | `./mvnw test` verde                     |
-| [ ] | UT-2 reordena posiciones                                       | `./mvnw test` verde                     |
-| [ ] | Aparecen en el reporte JUnit                                   | `target/surefire-reports/`              |
+| [x] | ≥ 2 tests propios (no generados) con JUnit 5 + Mockito         | `src/test/.../TaskMoveServiceTest.java` |
+| [x] | UT-1 WIP lleno lanza excepción y no guarda (`verify(never())`) | `./mvnw test` verde                     |
+| [x] | UT-2 reordena posiciones                                       | `./mvnw test` verde                     |
+| [x] | Aparecen en el reporte JUnit                                   | `target/surefire-reports/`              |
 
 ### Req. 3 — Cypress · paso 5
 
