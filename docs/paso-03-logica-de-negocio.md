@@ -48,7 +48,7 @@
 
 | Prueba                          | Resultado                                                   |
 | ------------------------------- | ----------------------------------------------------------- |
-| `./mvnw -P-webapp verify`       | 73 unitarios y 229 de integración, sin fallos               |
+| `./mvnw -P-webapp verify`       | 73 unitarios y 234 de integración, sin fallos               |
 | App en Postgres: tablero "Demo" | cargado, con WIP 3 en _En curso_                            |
 | Mover a _En curso_ con 3 tareas | 400, `La columna En curso alcanzó su límite WIP (3)`        |
 | Mover a _Hecho_                 | 200; la tarea deja de estar vencida y el origen se renumera |
@@ -56,6 +56,11 @@
 
 ## 5. Limitaciones conocidas
 
-- El límite WIP se controla **solo al mover**, como describe RN-2. El CRUD generado (`POST` y `PUT /api/tasks`) permite llenar una columna por encima del límite.
 - Crear o borrar tareas no renumera; los huecos se corrigen en el siguiente movimiento de esa columna.
 - "Hoy" se calcula con la zona horaria del servidor.
+
+## 6. Ampliación: WIP también al crear y editar
+
+La consigna define el límite WIP como el máximo de tareas en la columna, así que además de `move` se controla en el CRUD (`POST`, `PUT` y `PATCH /api/tasks`). Editar una tarea sin cambiarla de columna no cuenta. La regla está en `service/WipLimit` y la prueban 5 casos en `web/rest/TaskWipLimitIT`.
+
+De paso se corrigió un fallo del código generado: un `PATCH` que cambiaba de columna intentaba cambiar el id de la columna anterior en vez de reasignar la tarea.

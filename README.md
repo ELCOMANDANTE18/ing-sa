@@ -3,7 +3,7 @@
 Kanban con tableros de columnas configurables y límite WIP.
 Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 
-> Estado: **paso 3** completado (lógica de negocio y tests unitarios); sigue el paso 4. Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
+> Estado: **paso 4** completado (lógica de negocio y tests unitarios); sigue el paso 5 (Cypress). Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
 
 ## Documentación
 

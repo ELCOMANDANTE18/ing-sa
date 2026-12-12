@@ -10,7 +10,7 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Commits con Conventional C
 | 01   | Arquitectura y 12 factores (C1, C2)    | —             | ✅     | `docs/paso-01-arquitectura-y-12-factores.md`                |
 | 02   | JHipster + JDL + seguridad (C3, OWASP) | 1             | ✅     | [`paso-02`](paso-02-jhipster-y-seguridad.md), tag `paso-02` |
 | 03   | Lógica de negocio RN-1..RN-6           | 1b            | ✅     | [`paso-03`](paso-03-logica-de-negocio.md), tag `paso-03`    |
-| 04   | Tests unitarios (C4)                   | 2             | ⬜     | ≥2 tests propios                                            |
+| 04   | Tests unitarios (C4)                   | 2             | ✅     | [`paso-04`](paso-04-pruebas-unitarias.md), tag `paso-04`    |
 | 05   | Tests E2E Cypress (C5)                 | 3             | ⬜     | 3 tests, 2 con login por API                                |
 | 06   | Docker compose                         | 4             | ⬜     | `docker/app.yml` + `.env.example`                           |
 | 07   | Logs ELK (C7)                          | 5             | ⬜     | `docker/elk.yml`, dashboard Kibana                          |
