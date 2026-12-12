@@ -26,4 +26,12 @@ set -a; . docker/.env; set +a
 ./npmw start                              # frontend en http://localhost:4200 (otra terminal)
 ```
 
+### Con Docker
+
+```bash
+cp docker/.env.example docker/.env      # completar la clave JWT y POSTGRES_PASSWORD
+./mvnw -Pprod -DskipTests clean package jib:dockerBuild   # construir la imagen (requiere Java 21)
+docker compose -f docker/app.yml up -d --wait             # http://localhost:8080
+```
+
 Usuario de prueba: `admin` / `admin`. Detalles en [`docs/paso-02`](docs/paso-02-jhipster-y-seguridad.md) y en el README del generador, [`docs/JHIPSTER.md`](docs/JHIPSTER.md).

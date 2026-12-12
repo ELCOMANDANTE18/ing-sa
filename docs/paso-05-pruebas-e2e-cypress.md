@@ -53,6 +53,7 @@ npm run cypress                           # o con interfaz gráfica
 | Prueba                                                           | Resultado                                                           |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `npm run e2e:headless` (suite completa)                          | 79 tests: 75 pasan, 4 omitidos por JHipster, 0 fallos, 0 reintentos |
+| La misma suite en Firefox 162 (`-- --browser firefox`)           | 75 pasan, 4 omitidos, 0 fallos                                      |
 | Cada test propio por separado, en orden inverso y sin reintentos | pasan                                                               |
 | Datos que quedan en la base                                      | ningún tablero de prueba                                            |
 | `npm test` (unitarios de Angular)                                | 499 tests, sin fallos                                               |

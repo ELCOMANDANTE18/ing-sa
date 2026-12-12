@@ -64,10 +64,10 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 | ✔  | Ítem                                               | Cómo se valida                           |
 | --- | -------------------------------------------------- | ---------------------------------------- |
 | [ ] | `docker/app.yml` levanta postgres + app + ionic    | `docker compose -f docker/app.yml up -d` |
-| [ ] | Healthchecks y `depends_on: service_healthy`       | `docker compose ps` → healthy            |
-| [ ] | `docker/.env.example` versionado, `.env` ignorado  | `git ls-files docker`                    |
-| [ ] | Imagen construida con Jib                          | `./mvnw -Pprod jib:dockerBuild`          |
-| [ ] | Imágenes con tag fijo (sin `latest` en el compose) | `grep latest docker/*.yml` vacío         |
+| [x] | Healthchecks y `depends_on: service_healthy`       | `docker compose ps` → healthy            |
+| [x] | `docker/.env.example` versionado, `.env` ignorado  | `git ls-files docker`                    |
+| [x] | Imagen construida con Jib                          | `./mvnw -Pprod jib:dockerBuild`          |
+| [x] | Imágenes con tag fijo (sin `latest` en el compose) | `grep latest docker/*.yml` vacío         |
 
 ### Req. 5 — ELK · paso 7
 
