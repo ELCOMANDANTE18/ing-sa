@@ -5,6 +5,9 @@ name: kanban-app
 services:
   postgres:
     image: postgres:17.4
+    # Filebeat (docker/elk.yml) solo recoge los contenedores con esta etiqueta
+    labels:
+      logging: 'true'
     environment:
       POSTGRES_USER: kanban
       POSTGRES_DB: kanban
@@ -20,8 +23,11 @@ services:
 
   kanban-app:
     image: ${KANBAN_IMAGE:-kanban:0.0.1-SNAPSHOT}
+    labels:
+      logging: 'true'
     environment:
       SPRING_PROFILES_ACTIVE: prod
+      SPRING_OUTPUT_ANSI_ENABLED: NEVER
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kanban
       SPRING_DATASOURCE_USERNAME: kanban
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}

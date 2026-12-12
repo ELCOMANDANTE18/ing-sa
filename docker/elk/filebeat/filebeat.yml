@@ -1,0 +1,22 @@
+filebeat.inputs:
+  - type: filestream
+    id: docker-logs
+    paths:
+      - /var/lib/docker/containers/*/*-json.log
+    parsers:
+      - container: ~
+    # Sin esto, un archivo de menos de 1 KB no se lee hasta crecer
+    prospector.scanner.fingerprint.enabled: false
+    file_identity.native: ~
+
+processors:
+  - add_docker_metadata: ~
+  # Solo salen los contenedores con la etiqueta logging=true
+  - drop_event:
+      when:
+        not:
+          equals:
+            container.labels.logging: 'true'
+
+output.logstash:
+  hosts: ['logstash:5044']

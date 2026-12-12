@@ -1,0 +1,88 @@
+# Logs centralizados: docker compose -f docker/elk.yml up -d --wait
+# Kibana queda en http://localhost:5601 con el dashboard "Kanban - Logs".
+# Sin autenticación (xpack.security desactivado): solo para uso local, puertos en 127.0.0.1.
+name: kanban-elk
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - 127.0.0.1:9200:9200
+    healthcheck:
+      test: ['CMD', 'curl', '-fs', 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.19.26
+    environment:
+      LS_JAVA_OPTS: -Xms512m -Xmx512m
+      xpack.monitoring.enabled: 'false'
+    volumes:
+      - ./elk/logstash/pipeline:/usr/share/logstash/pipeline:ro,z
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-fs', 'http://localhost:9600/']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.26
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      TELEMETRY_OPTIN: 'false'
+    ports:
+      - 127.0.0.1:5601:5601
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fs http://localhost:5601/api/status | grep -q ''"level":"available"''']
+      interval: 10s
+      timeout: 5s
+      retries: 40
+
+  # Se ejecuta una vez: retención, plantilla de índice y objetos de Kibana
+  elk-setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    entrypoint: ['bash', '/setup/setup.sh']
+    volumes:
+      - ./elk/kibana:/setup:ro,z
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      kibana:
+        condition: service_healthy
+    restart: 'no'
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.19.26
+    user: root
+    command: ['-e', '--strict.perms=false']
+    # Con SELinux activo no puede leer los logs de Docker si no se le quita el confinamiento.
+    # El socket de Docker permite agregar el nombre y las etiquetas de cada contenedor.
+    security_opt:
+      - label=disable
+    volumes:
+      - ./elk/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - filebeat-data:/usr/share/filebeat/data
+    depends_on:
+      logstash:
+        condition: service_healthy
+      elk-setup:
+        condition: service_completed_successfully
+
+volumes:
+  es-data:
+  filebeat-data:

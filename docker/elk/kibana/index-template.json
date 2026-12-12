@@ -1,0 +1,23 @@
+{
+  "index_patterns": ["kanban-logs-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_replicas": 0,
+      "index.lifecycle.name": "kanban-logs"
+    },
+    "mappings": {
+      "dynamic_templates": [
+        { "textos_como_keyword": { "match_mapping_type": "string", "mapping": { "type": "keyword", "ignore_above": 1024 } } }
+      ],
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "message": { "type": "text" },
+        "stack_trace": { "type": "text" },
+        "level": { "type": "keyword" },
+        "container": { "properties": { "name": { "type": "keyword" } } },
+        "kanban": { "properties": { "event": { "type": "keyword" } } }
+      }
+    }
+  }
+}
