@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        RN-6: tablero "Demo". Se carga con el contexto faker (desarrollo) o seed.
+        Los ids (100+) no chocan con los datos de faker ni con la secuencia, que empieza en 1050.
+    -->
+    <changeSet id="20261212200000-1" author="kanban" context="faker or seed">
+        <insert tableName="board">
+            <column name="id" valueNumeric="100"/>
+            <column name="name" value="Demo"/>
+            <column name="description" value="Tablero de ejemplo"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="owner_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="board_column">
+            <column name="id" valueNumeric="101"/>
+            <column name="name" value="Por hacer"/>
+            <column name="position" valueNumeric="0"/>
+            <column name="board_id" valueNumeric="100"/>
+        </insert>
+        <insert tableName="board_column">
+            <column name="id" valueNumeric="102"/>
+            <column name="name" value="En curso"/>
+            <column name="position" valueNumeric="1"/>
+            <column name="wip_limit" valueNumeric="3"/>
+            <column name="board_id" valueNumeric="100"/>
+        </insert>
+        <insert tableName="board_column">
+            <column name="id" valueNumeric="103"/>
+            <column name="name" value="Hecho"/>
+            <column name="position" valueNumeric="2"/>
+            <column name="board_id" valueNumeric="100"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

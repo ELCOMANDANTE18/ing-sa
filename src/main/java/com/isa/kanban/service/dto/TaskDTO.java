@@ -36,6 +36,9 @@ public class TaskDTO implements Serializable {
 
     private Instant createdAt;
 
+    /** RN-4: campo calculado, se ignora al guardar. */
+    private boolean overdue;
+
     private UserDTO assignee;
 
     private Set<TagDTO> tags = new HashSet<>();
@@ -97,6 +100,14 @@ public class TaskDTO implements Serializable {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public boolean isOverdue() {
+        return overdue;
+    }
+
+    public void setOverdue(boolean overdue) {
+        this.overdue = overdue;
     }
 
     public UserDTO getAssignee() {

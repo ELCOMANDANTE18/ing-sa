@@ -20,6 +20,8 @@ public interface TaskRepository extends TaskRepositoryWithBagRelationships, JpaR
     @Query("select task from Task task where task.assignee.login = ?#{authentication.name}")
     List<Task> findByAssigneeIsCurrentUser();
 
+    List<Task> findByColumnIdOrderByPositionAscIdAsc(Long columnId);
+
     default Optional<Task> findOneWithEagerRelationships(Long id) {
         return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));
     }

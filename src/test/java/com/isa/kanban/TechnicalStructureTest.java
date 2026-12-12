@@ -34,5 +34,7 @@ class TechnicalStructureTest {
         .ignoreDependency(alwaysTrue(), belongToAnyOf(
             com.isa.kanban.config.Constants.class,
             com.isa.kanban.config.ApplicationProperties.class
-        ));
+        ))
+        // La consigna (UT-1) pide que el servicio de movimiento lance esta excepción
+        .ignoreDependency(alwaysTrue(), belongToAnyOf(com.isa.kanban.web.rest.errors.BadRequestAlertException.class));
 }

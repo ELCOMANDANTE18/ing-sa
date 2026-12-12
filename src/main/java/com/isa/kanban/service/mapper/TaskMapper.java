@@ -4,6 +4,7 @@ import com.isa.kanban.domain.BoardColumn;
 import com.isa.kanban.domain.Tag;
 import com.isa.kanban.domain.Task;
 import com.isa.kanban.domain.User;
+import com.isa.kanban.service.TaskOverdue;
 import com.isa.kanban.service.dto.BoardColumnDTO;
 import com.isa.kanban.service.dto.TagDTO;
 import com.isa.kanban.service.dto.TaskDTO;
@@ -15,11 +16,12 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Task} and its DTO {@link TaskDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = TaskOverdue.class)
 public interface TaskMapper extends EntityMapper<TaskDTO, Task> {
     @Mapping(target = "assignee", source = "assignee", qualifiedByName = "userLogin")
     @Mapping(target = "tags", source = "tags", qualifiedByName = "tagNameSet")
     @Mapping(target = "column", source = "column", qualifiedByName = "boardColumnName")
+    @Mapping(target = "overdue", source = "s", qualifiedByName = "overdue")
     TaskDTO toDto(Task s);
 
     @Mapping(target = "removeTag", ignore = true)

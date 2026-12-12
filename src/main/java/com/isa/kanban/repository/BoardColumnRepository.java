@@ -14,6 +14,12 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface BoardColumnRepository extends JpaRepository<BoardColumn, Long> {
+    @Query(
+        "select count(other) = 0 from BoardColumn boardColumn join BoardColumn other " +
+        "on other.board = boardColumn.board and other.position > boardColumn.position where boardColumn.id = :id"
+    )
+    boolean isLastColumn(@Param("id") Long id);
+
     default Optional<BoardColumn> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
