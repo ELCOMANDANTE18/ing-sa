@@ -27,10 +27,11 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Cada paso cierra con commi
 - [x] Revisar y cerrar con commit + tag `paso-01`
 
 **Paso 02 — próximo**
-- [ ] Resolver decisión D2 (paridad dev/prod)
+- [x] Resolver decisión D2 (paridad dev/prod) → Postgres en dev, JDL intacto
+- [x] Resolver D3: JDK 21 instalado; JHipster 8.11.0 verificado (se instala local en el proyecto al generar)
 - [ ] Leer C3 (JHipster) y las clases de OWASP
-- [ ] Instalar/verificar herramientas: Java 17+, Node, `generator-jhipster` 8, Docker
-- [ ] Crear `kanban.jdl` según `docs/CONSIGNA.md` §2
+- [x] Verificar e instalar herramientas (ver abajo)
+- [x] Crear `kanban.jdl` según `docs/CONSIGNA.md` §2
 - [ ] `jhipster jdl kanban.jdl` y primer arranque
 - [ ] Documentar `docs/paso-02-*.md`
 
@@ -38,8 +39,32 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Cada paso cierra con commi
 | ID | Decisión | Estado |
 |---|---|---|
 | D1 | Monolito JHipster + cliente Ionic | ✅ tomada |
-| D2 | BD de desarrollo: H2 (consigna) vs Postgres (paridad, factor 10) | ⬜ pendiente |
+| D2 | BD de desarrollo: **Postgres** (paridad, factor 10). El JDL sigue literal a la consigna (`devDatabaseType h2Disk`); en desarrollo se sobreescribe el datasource por variables de entorno hacia el Postgres del compose. H2 queda para el perfil por defecto/tests. | ✅ tomada |
+| D3 | Versión de herramientas: la consigna pide **JHipster 8** y Java 17/21. Se usa **Temurin 21.0.13** (SDKMAN, activado con `.sdkmanrc`) y **`generator-jhipster@8.11.0` local al proyecto** (el global 9.2.0 no se toca) | ✅ tomada e instalada |
 
 ## Riesgos / puntos a vigilar
 - Clases sin PDF propio: **Docker** (paso 6) e **Ionic** (paso 8); se cubren con la consigna y documentación oficial.
 - Los hallazgos de la referencia (login por API no usado, caché PWA con URL absoluta) deben evitarse (consigna §10).
+
+## Herramientas verificadas (2026-12-12)
+
+| Herramienta | Instalada | Requerida | Estado |
+|---|---|---|---|
+| Java | OpenJDK 25.0.4 (default) + **Temurin 21.0.13** vía SDKMAN | 17 o 21 (JHipster 8 / Spring Boot 3) | ✅ usar 21 con `sdk env` |
+| Maven | 3.9.16 | (el proyecto usa `./mvnw`) | ✅ |
+| Node / npm | 24.19.0 / 11.17.0 | LTS reciente | ✅ |
+| Docker / Compose | 29.9.3 / 5.7.0 | cualquiera reciente | ✅ |
+| Git | 2.56.1 | — | ✅ |
+| JHipster | 9.2.0 (global, no se usa) | **8.x** (consigna: JHipster 8) | ✅ `generator-jhipster@8.11.0` probado; falta instalarlo en el proyecto |
+| Ionic CLI / Angular CLI | no instalados | paso 8 | ⬜ más adelante |
+| Cypress | no instalado | viene con el proyecto JHipster (paso 5) | ⬜ más adelante |
+
+Notas: hay otros contenedores Postgres del usuario (`cronos-db`, `atlas-db`) sin puertos publicados; los puertos 5432, 8080, 9200, 5601, 4200 y 8100 están libres. No tocar esos contenedores.
+
+## Cómo activar el entorno del proyecto
+```bash
+cd ing-sa
+source ~/.sdkman/bin/sdkman-init.sh && sdk env   # activa Java 21 (lee .sdkmanrc)
+java -version                                    # debe decir 21.0.13
+```
+JHipster 8.11.0 se instala dentro del proyecto (`npm i -D generator-jhipster@8.11.0`) y se invoca con `npx jhipster`, nunca con el `jhipster` global (9.x).

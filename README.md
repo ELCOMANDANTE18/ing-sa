@@ -8,6 +8,8 @@ Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 ## Documentación
 - [Consigna del proyecto](docs/CONSIGNA.md)
 - [Índice paso a paso (teoría + práctica)](docs/00-indice.md)
+- [Plan de acción y avance](docs/PLAN.md)
+- [Checklist de validación](docs/CHECKLIST.md)
 - Diagramas en [`docs/diagramas/`](docs/diagramas/)
 
 ## Cómo levantar el proyecto

@@ -1,0 +1,75 @@
+application {
+  config {
+    baseName kanban
+    applicationType monolith
+    packageName com.isa.kanban
+    authenticationType jwt
+    buildTool maven
+    prodDatabaseType postgresql
+    devDatabaseType h2Disk
+    cacheProvider ehcache
+    clientFramework angular
+    enableTranslation true
+    nativeLanguage es
+    languages [es]
+    testFrameworks [cypress]
+  }
+  entities *
+}
+
+entity Board {
+  name String required minlength(3) maxlength(80)
+  description TextBlob
+  createdAt Instant
+}
+
+/** Columna de un tablero. "Column" es palabra reservada, por eso BoardColumn. */
+entity BoardColumn {
+  name String required maxlength(40)
+  position Integer required min(0)
+  wipLimit Integer min(1)
+}
+
+entity Task {
+  title String required maxlength(120)
+  description TextBlob
+  priority Priority required
+  dueDate LocalDate
+  position Integer required min(0)
+  createdAt Instant
+}
+
+entity Comment {
+  content TextBlob required
+  createdAt Instant required
+}
+
+entity Tag {
+  name String required unique maxlength(30)
+  color String pattern(/^#[0-9A-Fa-f]{6}$/)
+}
+
+enum Priority {
+  LOW, MEDIUM, HIGH, URGENT
+}
+
+relationship OneToMany {
+  Board{column} to BoardColumn{board(name) required}
+  BoardColumn{task} to Task{column(name) required}
+  Task{comment} to Comment{task(title) required}
+}
+
+relationship ManyToOne {
+  Board{owner(login)} to User with builtInEntity
+  Task{assignee(login)} to User with builtInEntity
+  Comment{author(login)} to User with builtInEntity
+}
+
+relationship ManyToMany {
+  Task{tag(name)} to Tag{task}
+}
+
+paginate Board, Task with pagination
+dto * with mapstruct
+service * with serviceClass
+filter Task
