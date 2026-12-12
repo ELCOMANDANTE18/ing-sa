@@ -69,9 +69,8 @@ public class TaskMoveService {
         sourceTasks.removeIf(other -> Objects.equals(other.getId(), taskId));
         List<Task> targetTasks = sameColumn ? sourceTasks : tasksOf(target);
 
-        Integer wipLimit = target.getWipLimit();
-        if (!sameColumn && wipLimit != null && targetTasks.size() >= wipLimit) {
-            throw error("La columna " + target.getName() + " alcanzó su límite WIP (" + wipLimit + ")", "task", "wiplimit");
+        if (!sameColumn) {
+            WipLimit.check(target, targetTasks.size());
         }
 
         targetTasks.add(Math.min(position, targetTasks.size()), task);

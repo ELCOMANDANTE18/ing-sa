@@ -22,6 +22,8 @@ public interface TaskRepository extends TaskRepositoryWithBagRelationships, JpaR
 
     List<Task> findByColumnIdOrderByPositionAscIdAsc(Long columnId);
 
+    long countByColumnId(Long columnId);
+
     default Optional<Task> findOneWithEagerRelationships(Long id) {
         return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));
     }

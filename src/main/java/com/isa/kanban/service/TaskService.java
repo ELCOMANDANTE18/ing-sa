@@ -1,7 +1,11 @@
 package com.isa.kanban.service;
 
+import com.isa.kanban.domain.BoardColumn;
 import com.isa.kanban.domain.Task;
+import com.isa.kanban.repository.BoardColumnRepository;
+import com.isa.kanban.repository.BoardRepository;
 import com.isa.kanban.repository.TaskRepository;
+import com.isa.kanban.service.dto.BoardColumnDTO;
 import com.isa.kanban.service.dto.TaskDTO;
 import com.isa.kanban.service.mapper.TaskMapper;
 import java.util.Optional;
@@ -25,9 +29,20 @@ public class TaskService {
 
     private final TaskMapper taskMapper;
 
-    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper) {
+    private final BoardColumnRepository boardColumnRepository;
+
+    private final BoardRepository boardRepository;
+
+    public TaskService(
+        TaskRepository taskRepository,
+        TaskMapper taskMapper,
+        BoardColumnRepository boardColumnRepository,
+        BoardRepository boardRepository
+    ) {
         this.taskRepository = taskRepository;
         this.taskMapper = taskMapper;
+        this.boardColumnRepository = boardColumnRepository;
+        this.boardRepository = boardRepository;
     }
 
     /**
@@ -38,6 +53,7 @@ public class TaskService {
      */
     public TaskDTO save(TaskDTO taskDTO) {
         LOG.debug("Request to save Task : {}", taskDTO);
+        enteringColumn(taskDTO.getColumn(), null);
         Task task = taskMapper.toEntity(taskDTO);
         task = taskRepository.save(task);
         return taskMapper.toDto(task);
@@ -51,6 +67,8 @@ public class TaskService {
      */
     public TaskDTO update(TaskDTO taskDTO) {
         LOG.debug("Request to update Task : {}", taskDTO);
+        Long currentColumnId = taskRepository.findById(taskDTO.getId()).map(task -> task.getColumn().getId()).orElse(null);
+        enteringColumn(taskDTO.getColumn(), currentColumnId);
         Task task = taskMapper.toEntity(taskDTO);
         task = taskRepository.save(task);
         return taskMapper.toDto(task);
@@ -68,12 +86,34 @@ public class TaskService {
         return taskRepository
             .findById(taskDTO.getId())
             .map(existingTask -> {
+                enteringColumn(taskDTO.getColumn(), existingTask.getColumn().getId()).ifPresent(existingTask::setColumn);
+                // La columna ya quedó asignada: el mapper generado le cambiaría el id a la columna anterior
+                taskDTO.setColumn(null);
                 taskMapper.partialUpdate(existingTask, taskDTO);
 
                 return existingTask;
             })
             .map(taskRepository::save)
             .map(taskMapper::toDto);
+    }
+
+    /**
+     * RN-2 también se aplica al crear o editar, no solo al mover.
+     *
+     * @param requested columna pedida para la tarea.
+     * @param currentColumnId columna actual, o {@code null} si la tarea es nueva.
+     * @return la columna de destino, si la tarea entra en una distinta de la actual.
+     */
+    private Optional<BoardColumn> enteringColumn(BoardColumnDTO requested, Long currentColumnId) {
+        if (requested == null || requested.getId() == null || requested.getId().equals(currentColumnId)) {
+            return Optional.empty();
+        }
+        Optional<BoardColumn> destination = boardColumnRepository.findById(requested.getId());
+        destination.ifPresent(column -> {
+            boardRepository.lockById(column.getBoard().getId());
+            WipLimit.check(column, taskRepository.countByColumnId(column.getId()));
+        });
+        return destination;
     }
 
     /**
