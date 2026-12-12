@@ -3,7 +3,7 @@
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
 Última revisión: 2026-12-12 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 6 de 12 pasos completos · requisitos de la cátedra: 3 de 8.
+**Resumen:** 7 de 12 pasos completos · requisitos de la cátedra: 4 de 8.
 
 ---
 
@@ -73,11 +73,11 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 
 | ✔  | Ítem                                                               | Cómo se valida                        |
 | --- | ------------------------------------------------------------------ | ------------------------------------- |
-| [ ] | La app emite logs JSON                                             | `docker logs kanban-app`              |
-| [ ] | `docker/elk.yml` levanta Elasticsearch, Logstash, Kibana, Filebeat | `docker compose -f docker/elk.yml ps` |
-| [ ] | Índice `kanban-logs-*` con datos                                   | Kibana → Discover                     |
-| [ ] | Dashboard exportado en `docker/elk/kibana/dashboard.ndjson`        | archivo versionado                    |
-| [ ] | Mover una tarea → `TASK_MOVED` visible en < 1 min                  | prueba manual                         |
+| [x] | La app emite logs JSON                                             | `docker logs kanban-app`              |
+| [x] | `docker/elk.yml` levanta Elasticsearch, Logstash, Kibana, Filebeat | `docker compose -f docker/elk.yml ps` |
+| [x] | Índice `kanban-logs-*` con datos                                   | Kibana → Discover                     |
+| [x] | Dashboard exportado en `docker/elk/kibana/dashboard.ndjson`        | archivo versionado                    |
+| [x] | Mover una tarea → `TASK_MOVED` visible en < 1 min                  | prueba manual                         |
 
 ### Req. 6 — App Ionic · paso 8
 
@@ -115,7 +115,7 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 | [ ] | `README` con cómo levantar todo, credenciales de prueba y URLs                               |
 | [ ] | Captura: pipeline verde                                                                      |
 | [ ] | Captura: imagen en DockerHub                                                                 |
-| [ ] | Captura: dashboard de Kibana                                                                 |
+| [x] | Captura: dashboard de Kibana                                                                 |
 | [ ] | Captura: app Ionic offline                                                                   |
 | [ ] | Captura: corrida de Cypress                                                                  |
 | [ ] | Una documentación `docs/paso-NN-*.md` por cada paso, con teoría + práctica                   |

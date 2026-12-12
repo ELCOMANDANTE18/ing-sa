@@ -13,7 +13,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 | 04   | C4 (automatización de pruebas)       | [2+ tests unitarios propios](paso-04-pruebas-unitarias.md)                                | 2    | ✅ hecho                  |
 | 05   | C5 (Cypress)                         | [3 E2E, 2 con login por API](paso-05-pruebas-e2e-cypress.md)                              | 3    | ✅ hecho                  |
 | 06   | Docker                               | [Compose separado en `docker/`](paso-06-docker.md)                                        | 4    | 🔄 en curso (falta Ionic) |
-| 07   | C7 (gestión de logs)                 | ELK y dashboard Kibana                                                                    | 5    | pendiente                 |
+| 07   | C7 (gestión de logs)                 | [ELK y dashboard Kibana](paso-07-logs-elk.md)                                             | 5    | ✅ hecho                  |
 | 08   | Ionic                                | App Ionic consumiendo la API                                                              | 6    | pendiente                 |
 | 09   | C6 (PWA)                             | Service worker y modo offline                                                             | 7    | pendiente                 |
 | 10   | C10 (CD y DevSecOps)                 | Jenkinsfile y publicación en DockerHub                                                    | 8    | pendiente                 |

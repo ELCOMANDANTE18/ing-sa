@@ -13,7 +13,7 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Commits con Conventional C
 | 04   | Tests unitarios (C4)                   | 2             | ✅     | [`paso-04`](paso-04-pruebas-unitarias.md), tag `paso-04`       |
 | 05   | Tests E2E Cypress (C5)                 | 3             | ✅     | [`paso-05`](paso-05-pruebas-e2e-cypress.md), tag `paso-05`     |
 | 06   | Docker compose                         | 4             | 🔄     | [`paso-06`](paso-06-docker.md); falta `kanban-ionic` (paso 08) |
-| 07   | Logs ELK (C7)                          | 5             | ⬜     | `docker/elk.yml`, dashboard Kibana                             |
+| 07   | Logs ELK (C7)                          | 5             | ✅     | [`paso-07`](paso-07-logs-elk.md), tag `paso-07`                |
 | 08   | App Ionic                              | 6             | ⬜     | `kanban-ionic/`                                                |
 | 09   | PWA offline (C6)                       | 7             | ⬜     | service worker + `ngsw-config.json`                            |
 | 10   | Jenkins + DockerHub (C10)              | 8             | ⬜     | `Jenkinsfile`, imagen publicada                                |
