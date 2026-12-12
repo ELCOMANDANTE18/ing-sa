@@ -1,0 +1,122 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-board-column-heading"
+        data-cy="BoardColumnCreateUpdateHeading"
+        jhiTranslate="kanbanApp.boardColumn.home.createOrEditLabel"
+      >
+        Crear o editar Board Column
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="kanbanApp.boardColumn.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let nameRef = editForm.get('name')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_name" jhiTranslate="kanbanApp.boardColumn.name">Name</label>
+          <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+          @if (nameRef.invalid && (nameRef.dirty || nameRef.touched)) {
+            <div>
+              @if (editForm.get('name')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('name')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                  >Este campo no puede superar más de 40 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let positionRef = editForm.get('position')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_position" jhiTranslate="kanbanApp.boardColumn.position">Position</label>
+          <input type="number" class="form-control" name="position" id="field_position" data-cy="position" formControlName="position" />
+          @if (positionRef.invalid && (positionRef.dirty || positionRef.touched)) {
+            <div>
+              @if (editForm.get('position')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (editForm.get('position')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >Este campo debe ser mayor que 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('position')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let wipLimitRef = editForm.get('wipLimit')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_wipLimit" jhiTranslate="kanbanApp.boardColumn.wipLimit">Wip Limit</label>
+          <input type="number" class="form-control" name="wipLimit" id="field_wipLimit" data-cy="wipLimit" formControlName="wipLimit" />
+          @if (wipLimitRef.invalid && (wipLimitRef.dirty || wipLimitRef.touched)) {
+            <div>
+              @if (editForm.get('wipLimit')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '1' }"
+                  >Este campo debe ser mayor que 1.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('wipLimit')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_board" jhiTranslate="kanbanApp.boardColumn.board">Board</label>
+          <select class="form-control" id="field_board" data-cy="board" name="board" formControlName="board" [compareWith]="compareBoard">
+            @if (editForm.get(['board'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (boardOption of boardsSharedCollection; track $index) {
+              <option [ngValue]="boardOption">{{ boardOption.name }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['board'])!.invalid && (editForm.get(['board'])!.dirty || editForm.get(['board'])!.touched)) {
+          <div>
+            @if (editForm.get(['board'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

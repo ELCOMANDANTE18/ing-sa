@@ -1,0 +1,77 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (task(); as taskRef) {
+      <div>
+        <h2 data-cy="taskDetailsHeading"><span jhiTranslate="kanbanApp.task.detail.title">Task</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ taskRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.title">Title</span></dt>
+          <dd>
+            <span>{{ taskRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.description">Description</span></dt>
+          <dd>
+            <span>{{ taskRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.priority">Priority</span></dt>
+          <dd>
+            <span [jhiTranslate]="'kanbanApp.Priority.' + (taskRef.priority ?? 'null')">{{
+              { null: '', LOW: 'LOW', MEDIUM: 'MEDIUM', HIGH: 'HIGH', URGENT: 'URGENT' }[taskRef.priority ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.dueDate">Due Date</span></dt>
+          <dd>
+            <span>{{ taskRef.dueDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.position">Position</span></dt>
+          <dd>
+            <span>{{ taskRef.position }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ taskRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.assignee">Assignee</span></dt>
+          <dd>
+            <span>{{ taskRef.assignee?.login }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.tag">Tag</span></dt>
+          <dd>
+            @for (tag of taskRef.tags; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/tag', tag.id, 'view']">{{ tag?.name }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.task.column">Column</span></dt>
+          <dd>
+            @if (task()!.column) {
+              <div>
+                <a [routerLink]="['/board-column', task()!.column?.id, 'view']">{{ taskRef.column?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/task', taskRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,28 @@
+{
+  "kanbanApp": {
+    "board": {
+      "home": {
+        "title": "Boards",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Board",
+        "createOrEditLabel": "Crear o editar Board",
+        "notFound": "Ningún Boards encontrado"
+      },
+      "created": "Un nuevo Board ha sido creado con el identificador {{ param }}",
+      "updated": "Un Board ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Board ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Board {{ id }}?"
+      },
+      "detail": {
+        "title": "Board"
+      },
+      "id": "ID",
+      "name": "Name",
+      "description": "Description",
+      "createdAt": "Created At",
+      "column": "Column",
+      "owner": "Owner"
+    }
+  }
+}

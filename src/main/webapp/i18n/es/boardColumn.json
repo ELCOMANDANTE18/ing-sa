@@ -1,0 +1,28 @@
+{
+  "kanbanApp": {
+    "boardColumn": {
+      "home": {
+        "title": "Board Columns",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Board Column",
+        "createOrEditLabel": "Crear o editar Board Column",
+        "notFound": "Ningún Board Columns encontrado"
+      },
+      "created": "Un nuevo Board Column ha sido creado con el identificador {{ param }}",
+      "updated": "Un Board Column ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Board Column ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Board Column {{ id }}?"
+      },
+      "detail": {
+        "title": "Board Column"
+      },
+      "id": "ID",
+      "name": "Name",
+      "position": "Position",
+      "wipLimit": "Wip Limit",
+      "task": "Task",
+      "board": "Board"
+    }
+  }
+}

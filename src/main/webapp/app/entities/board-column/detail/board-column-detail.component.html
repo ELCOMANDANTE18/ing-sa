@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (boardColumn(); as boardColumnRef) {
+      <div>
+        <h2 data-cy="boardColumnDetailsHeading"><span jhiTranslate="kanbanApp.boardColumn.detail.title">Board Column</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ boardColumnRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.boardColumn.name">Name</span></dt>
+          <dd>
+            <span>{{ boardColumnRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.boardColumn.position">Position</span></dt>
+          <dd>
+            <span>{{ boardColumnRef.position }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.boardColumn.wipLimit">Wip Limit</span></dt>
+          <dd>
+            <span>{{ boardColumnRef.wipLimit }}</span>
+          </dd>
+          <dt><span jhiTranslate="kanbanApp.boardColumn.board">Board</span></dt>
+          <dd>
+            @if (boardColumn()!.board) {
+              <div>
+                <a [routerLink]="['/board', boardColumn()!.board?.id, 'view']">{{ boardColumnRef.board?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/board-column', boardColumnRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

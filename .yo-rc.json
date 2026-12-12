@@ -1,0 +1,20 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "kanban",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "angular",
+    "devDatabaseType": "h2Disk",
+    "enableTranslation": true,
+    "entities": ["Board", "BoardColumn", "Task", "Comment", "Tag"],
+    "jhipsterVersion": "8.11.0",
+    "languages": ["es"],
+    "lastLiquibaseTimestamp": 1797101895000,
+    "nativeLanguage": "es",
+    "packageName": "com.isa.kanban",
+    "prodDatabaseType": "postgresql",
+    "testFrameworks": ["cypress"]
+  }
+}
