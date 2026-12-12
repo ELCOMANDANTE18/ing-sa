@@ -3,7 +3,7 @@
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
 Última revisión: 2026-12-12 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 7 de 12 pasos completos · requisitos de la cátedra: 4 de 8.
+**Resumen:** 9 de 12 pasos completos · requisitos de la cátedra: 6 de 8.
 
 ---
 
@@ -63,7 +63,7 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 
 | ✔  | Ítem                                               | Cómo se valida                           |
 | --- | -------------------------------------------------- | ---------------------------------------- |
-| [ ] | `docker/app.yml` levanta postgres + app + ionic    | `docker compose -f docker/app.yml up -d` |
+| [x] | `docker/app.yml` levanta postgres + app + ionic    | `docker compose -f docker/app.yml up -d` |
 | [x] | Healthchecks y `depends_on: service_healthy`       | `docker compose ps` → healthy            |
 | [x] | `docker/.env.example` versionado, `.env` ignorado  | `git ls-files docker`                    |
 | [x] | Imagen construida con Jib                          | `./mvnw -Pprod jib:dockerBuild`          |
@@ -83,12 +83,12 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 
 | ✔  | Ítem                                                        | Cómo se valida                       |
 | --- | ----------------------------------------------------------- | ------------------------------------ |
-| [ ] | Login guarda JWT; interceptor agrega `Bearer`; 401 → login  | prueba manual                        |
-| [ ] | Pantallas: boards, tablero, detalle, crear tarea            | prueba manual                        |
-| [ ] | Tablero muestra prioridad, "Vencida" y `n/wipLimit`         | prueba manual                        |
-| [ ] | "Mover a…" usa `/move` y muestra el error WIP en toast      | prueba manual                        |
-| [ ] | URL de API por `environment` (dev absoluta / prod relativa) | `environment*.ts`                    |
-| [ ] | CORS dev para `:8100` y `:4200`                             | request desde el navegador sin error |
+| [x] | Login guarda JWT; interceptor agrega `Bearer`; 401 → login  | prueba manual                        |
+| [x] | Pantallas: boards, tablero, detalle, crear tarea            | prueba manual                        |
+| [x] | Tablero muestra prioridad, "Vencida" y `n/wipLimit`         | prueba manual                        |
+| [x] | "Mover a…" usa `/move` y muestra el error WIP en toast      | prueba manual                        |
+| [x] | URL de API por `environment` (dev absoluta / prod relativa) | `environment*.ts`                    |
+| [x] | CORS dev para `:8100` y `:4200`                             | request desde el navegador sin error |
 
 ### Req. 7 — PWA offline · paso 9
 
@@ -124,8 +124,8 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 ## D. Reglas transversales (aplican a todos los pasos)
 
 | ✔  | Regla                                                                                                                              |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------ | ------------------------------------ |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | [x] | Toda decisión se contrasta con la consigna (ver D2/D3 en `PLAN.md`)                                                                |
 | [x] | Commits con formato Conventional Commits (desde el paso 02); tag `paso-NN` al cerrar cada paso                                     |
 | [ ] | El proyecto no copia `referencia/kanban-isa` (consigna §10: modelo, lógica, tests, login por API, offline, compose y logs propios) |
-| [ ] | Ningún secreto versionado (`git log -p                                                                                             | grep -iE "password | secret | token"` revisado antes de cada push) |
+| [ ] | Ningún secreto versionado (`git log -p \| grep -iE "password\|secret\|token"` revisado antes de cada push)                         |

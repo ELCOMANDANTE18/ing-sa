@@ -3,7 +3,7 @@
 **Objetivo:** levantar la aplicación completa con un solo comando (consigna §5, requisito 4).
 **Fuentes:** consigna y documentación de Docker, Compose y Jib (no hay PDF de cátedra para este tema).
 
-> **Estado: parcial.** Postgres y la app están listos. El servicio `kanban-ionic` se agrega en el paso 08.
+> **Estado: completo.** El servicio `kanban-ionic` se sumó en el [paso 08](paso-08-ionic.md).
 
 ---
 
@@ -19,11 +19,11 @@
 
 ## 2. Implementación
 
-| Archivo               | Contenido                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| `docker/app.yml`      | `postgres` y `kanban-app`, con healthchecks, volumen y variables    |
-| `docker/.env.example` | Variables a completar en `docker/.env` (que no se versiona)         |
-| `pom.xml`             | Jib: imagen `kanban:<versión>` sobre `eclipse-temurin:21-jre-noble` |
+| Archivo               | Contenido                                                                        |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `docker/app.yml`      | `postgres`, `kanban-app` y `kanban-ionic`, con healthchecks, volumen y variables |
+| `docker/.env.example` | Variables a completar en `docker/.env` (que no se versiona)                      |
+| `pom.xml`             | Jib: imagen `kanban:<versión>` sobre `eclipse-temurin:21-jre-noble`              |
 
 Decisiones:
 
@@ -41,7 +41,7 @@ cp docker/.env.example docker/.env      # completar la clave JWT y POSTGRES_PASS
 docker compose -f docker/app.yml up -d --wait
 ```
 
-Queda en <http://localhost:8080> (`admin` / `admin`). Para bajarlo: `docker compose -f docker/app.yml down` (con `-v` además borra los datos).
+La app queda en <http://localhost:8080> y la de Ionic en <http://localhost:8100> (`admin` / `admin`). Para bajarlo: `docker compose -f docker/app.yml down` (con `-v` además borra los datos).
 
 La consigna nombra `./mvnw -Pprod jib:dockerBuild`. Se antepone `clean package` porque ese objetivo solo no compila, y armaría la imagen con lo que hubiera en `target/`.
 
@@ -59,6 +59,5 @@ La consigna nombra `./mvnw -Pprod jib:dockerBuild`. Se antepone `clean package` 
 
 ## 5. Pendientes
 
-- Sumar `kanban-ionic` (nginx con proxy `/api`) en el paso 08.
 - `admin`/`admin` también existe en este perfil: cambiarlo antes de exponer la aplicación.
 - Si se cambia `POSTGRES_PASSWORD` con el volumen ya creado, Postgres sigue con la anterior.
