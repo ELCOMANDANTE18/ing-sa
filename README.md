@@ -3,7 +3,7 @@
 Kanban con tableros de columnas configurables y límite WIP.
 Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 
-> Estado: **paso 0** (repositorio y estructura base). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
+> Estado: **paso 1** completado (arquitectura y 12 factores); sigue el paso 2 (JHipster + JDL). Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
 
 ## Documentación
 - [Consigna del proyecto](docs/CONSIGNA.md)

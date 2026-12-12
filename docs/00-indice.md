@@ -1,11 +1,13 @@
 # Índice paso a paso
 
+Seguimiento y decisiones: ver [`PLAN.md`](PLAN.md).
+
 Cada paso: **teoría** (resumen de la clase) → **implementación** → **verificación**. Cada uno cierra con un commit y un tag `paso-NN`.
 
 | Paso | Clase / tema | Resultado | Req. | Estado |
 |---|---|---|---|---|
-| 00 | — | Repo, `.gitignore`, README, estructura | — | en curso |
-| 01 | C1 (12 factores) y C2 (arquitectura) | Decisión de monolito JHipster, config por entorno | — | pendiente |
+| 00 | — | Repo, `.gitignore`, README, estructura | — | ✅ hecho |
+| 01 | C1 (12 factores) y C2 (arquitectura) | [Decisión de monolito JHipster, factores mapeados](paso-01-arquitectura-y-12-factores.md) | — | ✅ hecho |
 | 02 | C3 (JHipster) y OWASP | `kanban.jdl` generado, JWT y validaciones | 1 | pendiente |
 | 03 | Lógica de negocio | RN-1..RN-6 (`move`, WIP, reordenamiento) | 1b | pendiente |
 | 04 | C4 (automatización de pruebas) | 2+ tests unitarios propios | 2 | pendiente |
