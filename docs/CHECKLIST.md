@@ -3,7 +3,7 @@
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
 Última revisión: 2026-12-12 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 5 de 12 pasos completos · requisitos de la cátedra: 2 de 8.
+**Resumen:** 6 de 12 pasos completos · requisitos de la cátedra: 3 de 8.
 
 ---
 
@@ -34,7 +34,7 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 | [x] | Login admin por API                                                                         | `curl -X POST /api/authenticate` devuelve `id_token`                                                                                              |
 | [x] | Secretos fuera del código (JWT secret por variable de entorno)                              | `grep -r` no encuentra secretos en `src/main/` (salvo el certificado de desarrollo, ignorado por git; la clave de `src/test/` es solo para tests) |
 | [x] | RN-1 `PUT /api/tasks/{id}/move`                                                             | prueba con `curl` + test                                                                                                                          |
-| [x] | RN-2 WIP lleno → 400 `"La columna X alcanzó su límite WIP (n)"` (también al crear y editar) | tests UT-1, `TaskWipLimitIT` y E2E-3 (pendiente, paso 05)                                                                                         |
+| [x] | RN-2 WIP lleno → 400 `"La columna X alcanzó su límite WIP (n)"` (también al crear y editar) | tests UT-1, `TaskWipLimitIT` y E2E-3                                                                                                              |
 | [x] | RN-3 posiciones consecutivas sin huecos                                                     | test UT-2                                                                                                                                         |
 | [x] | RN-4 `overdue` en `TaskDTO`                                                                 | test UT-3 o respuesta de la API                                                                                                                   |
 | [x] | RN-5 log `TASK_MOVED task= from= to= user=`                                                 | aparece en logs al mover                                                                                                                          |
@@ -53,11 +53,11 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 
 | ✔  | Ítem                                                         | Cómo se valida          |
 | --- | ------------------------------------------------------------ | ----------------------- |
-| [ ] | `loginByApi` en `support/commands.ts`                        | archivo existe          |
-| [ ] | E2E-1 login por UI (inválido y válido)                       | `npm run e2e:headless`  |
-| [ ] | E2E-2 crear tarea, login **por API**                         | idem                    |
-| [ ] | E2E-3 límite WIP, login **por API**, `cy.intercept` del 400  | idem                    |
-| [ ] | Los tests crean y limpian sus datos (sin depender del orden) | correr en orden inverso |
+| [x] | `loginByApi` en `support/commands.ts`                        | archivo existe          |
+| [x] | E2E-1 login por UI (inválido y válido)                       | `npm run e2e:headless`  |
+| [x] | E2E-2 crear tarea, login **por API**                         | idem                    |
+| [x] | E2E-3 límite WIP, login **por API**, `cy.intercept` del 400  | idem                    |
+| [x] | Los tests crean y limpian sus datos (sin depender del orden) | correr en orden inverso |
 
 ### Req. 4 — Docker · paso 6
 

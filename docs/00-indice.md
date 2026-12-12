@@ -11,7 +11,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 | 02   | C3 (JHipster) y OWASP                | [`kanban.jdl` generado, JWT y validaciones](paso-02-jhipster-y-seguridad.md)              | 1    | ✅ hecho  |
 | 03   | Lógica de negocio                    | [RN-1..RN-6 (`move`, WIP, reordenamiento)](paso-03-logica-de-negocio.md)                  | 1b   | ✅ hecho  |
 | 04   | C4 (automatización de pruebas)       | [2+ tests unitarios propios](paso-04-pruebas-unitarias.md)                                | 2    | ✅ hecho  |
-| 05   | C5 (Cypress)                         | 3 E2E, 2 con login por API                                                                | 3    | pendiente |
+| 05   | C5 (Cypress)                         | [3 E2E, 2 con login por API](paso-05-pruebas-e2e-cypress.md)                              | 3    | ✅ hecho  |
 | 06   | Docker                               | Compose separado en `docker/`                                                             | 4    | pendiente |
 | 07   | C7 (gestión de logs)                 | ELK y dashboard Kibana                                                                    | 5    | pendiente |
 | 08   | Ionic                                | App Ionic consumiendo la API                                                              | 6    | pendiente |
