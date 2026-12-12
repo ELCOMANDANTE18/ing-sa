@@ -1,0 +1,12 @@
+<div class="input-group mb-3">
+  <label class="input-group-text" for="field_destination" jhiTranslate="kanbanApp.task.move.label">Mover a</label>
+  <select class="form-select" id="field_destination" name="destination" data-cy="moveColumn" [(ngModel)]="selected">
+    <option [ngValue]="null"></option>
+    @for (column of destinations(); track column.id) {
+      <option [ngValue]="column.id">{{ column.name }}</option>
+    }
+  </select>
+  <button type="button" class="btn btn-secondary" data-cy="moveButton" [disabled]="selected === null" (click)="move()">
+    <span jhiTranslate="kanbanApp.task.move.button">Mover</span>
+  </button>
+</div>

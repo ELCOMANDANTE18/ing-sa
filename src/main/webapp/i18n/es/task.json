@@ -27,7 +27,11 @@
       "comment": "Comment",
       "assignee": "Assignee",
       "tag": "Tag",
-      "column": "Column"
+      "column": "Column",
+      "move": {
+        "label": "Mover a",
+        "button": "Mover"
+      }
     }
   }
 }

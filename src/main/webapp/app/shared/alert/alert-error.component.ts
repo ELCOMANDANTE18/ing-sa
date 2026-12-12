@@ -79,6 +79,11 @@ export class AlertErrorComponent implements OnDestroy {
   }
 
   private handleBadRequest(httpErrorResponse: HttpErrorResponse): void {
+    // RN-2: el texto trae el nombre de la columna y el límite, se muestra el que arma el servidor
+    if (httpErrorResponse.error?.message === 'error.wiplimit') {
+      this.addErrorAlert(httpErrorResponse.error.detail);
+      return;
+    }
     const arr = httpErrorResponse.headers.keys();
     let errorHeader: string | null = null;
     let entityKey: string | null = null;

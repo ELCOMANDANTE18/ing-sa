@@ -52,6 +52,12 @@ export class TaskService {
       .pipe(map(res => this.convertResponseFromServer(res)));
   }
 
+  move(id: number, columnId: number, position: number): Observable<EntityResponseType> {
+    return this.http
+      .put<RestTask>(`${this.resourceUrl}/${id}/move`, { columnId, position }, { observe: 'response' })
+      .pipe(map(res => this.convertResponseFromServer(res)));
+  }
+
   find(id: number): Observable<EntityResponseType> {
     return this.http
       .get<RestTask>(`${this.resourceUrl}/${id}`, { observe: 'response' })

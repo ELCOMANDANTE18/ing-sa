@@ -60,6 +60,8 @@ public class TaskCriteria implements Serializable, Criteria {
 
     private LongFilter columnId;
 
+    private LongFilter boardId;
+
     private Boolean distinct;
 
     public TaskCriteria() {}
@@ -75,6 +77,7 @@ public class TaskCriteria implements Serializable, Criteria {
         this.assigneeId = other.optionalAssigneeId().map(LongFilter::copy).orElse(null);
         this.tagId = other.optionalTagId().map(LongFilter::copy).orElse(null);
         this.columnId = other.optionalColumnId().map(LongFilter::copy).orElse(null);
+        this.boardId = other.optionalBoardId().map(LongFilter::copy).orElse(null);
         this.distinct = other.distinct;
     }
 
@@ -273,6 +276,25 @@ public class TaskCriteria implements Serializable, Criteria {
         this.columnId = columnId;
     }
 
+    public LongFilter getBoardId() {
+        return boardId;
+    }
+
+    public Optional<LongFilter> optionalBoardId() {
+        return Optional.ofNullable(boardId);
+    }
+
+    public LongFilter boardId() {
+        if (boardId == null) {
+            setBoardId(new LongFilter());
+        }
+        return boardId;
+    }
+
+    public void setBoardId(LongFilter boardId) {
+        this.boardId = boardId;
+    }
+
     public Boolean getDistinct() {
         return distinct;
     }
@@ -312,13 +334,14 @@ public class TaskCriteria implements Serializable, Criteria {
             Objects.equals(assigneeId, that.assigneeId) &&
             Objects.equals(tagId, that.tagId) &&
             Objects.equals(columnId, that.columnId) &&
+            Objects.equals(boardId, that.boardId) &&
             Objects.equals(distinct, that.distinct)
         );
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, priority, dueDate, position, createdAt, commentId, assigneeId, tagId, columnId, distinct);
+        return Objects.hash(id, title, priority, dueDate, position, createdAt, commentId, assigneeId, tagId, columnId, boardId, distinct);
     }
 
     // prettier-ignore
@@ -335,6 +358,7 @@ public class TaskCriteria implements Serializable, Criteria {
             optionalAssigneeId().map(f -> "assigneeId=" + f + ", ").orElse("") +
             optionalTagId().map(f -> "tagId=" + f + ", ").orElse("") +
             optionalColumnId().map(f -> "columnId=" + f + ", ").orElse("") +
+            optionalBoardId().map(f -> "boardId=" + f + ", ").orElse("") +
             optionalDistinct().map(f -> "distinct=" + f + ", ").orElse("") +
         "}";
     }

@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-center">
   <div class="col-8">
-    @if (task(); as taskRef) {
+    @if (shownTask(); as taskRef) {
       <div>
         <h2 data-cy="taskDetailsHeading"><span jhiTranslate="kanbanApp.task.detail.title">Task</span></h2>
 
@@ -56,13 +56,15 @@
           </dd>
           <dt><span jhiTranslate="kanbanApp.task.column">Column</span></dt>
           <dd>
-            @if (task()!.column) {
+            @if (taskRef.column) {
               <div>
-                <a [routerLink]="['/board-column', task()!.column?.id, 'view']">{{ taskRef.column?.name }}</a>
+                <a [routerLink]="['/board-column', taskRef.column?.id, 'view']">{{ taskRef.column?.name }}</a>
               </div>
             }
           </dd>
         </dl>
+
+        <jhi-task-move [task]="taskRef" (moved)="shownTask.set($event)" />
 
         <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
           <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Volver</span>

@@ -82,7 +82,10 @@ public class TaskQueryService extends QueryService<Task> {
                 buildSpecification(criteria.getCommentId(), root -> root.join(Task_.comments, JoinType.LEFT).get(Comment_.id)),
                 buildSpecification(criteria.getAssigneeId(), root -> root.join(Task_.assignee, JoinType.LEFT).get(User_.id)),
                 buildSpecification(criteria.getTagId(), root -> root.join(Task_.tags, JoinType.LEFT).get(Tag_.id)),
-                buildSpecification(criteria.getColumnId(), root -> root.join(Task_.column, JoinType.LEFT).get(BoardColumn_.id))
+                buildSpecification(criteria.getColumnId(), root -> root.join(Task_.column, JoinType.LEFT).get(BoardColumn_.id)),
+                buildSpecification(criteria.getBoardId(), root ->
+                    root.join(Task_.column, JoinType.LEFT).join(BoardColumn_.board, JoinType.LEFT).get(Board_.id)
+                )
             );
         }
         return specification;
