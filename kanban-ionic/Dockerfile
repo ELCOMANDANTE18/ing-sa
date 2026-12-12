@@ -1,0 +1,11 @@
+# Compila la app Ionic y la sirve con nginx, que además reenvía /api a la aplicación
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build
+
+FROM nginx:1.29-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/www /usr/share/nginx/html
