@@ -7,6 +7,49 @@ Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o p
 
 ---
 
+## Dónde quedamos (cierre del 2026-12-12)
+
+Todo lo hecho está en `main` en GitHub. El próximo es el **paso 09**.
+
+### Hecho
+
+| Paso | Qué quedó                                                        | Tag       |
+| ---- | ---------------------------------------------------------------- | --------- |
+| 00   | Repositorio, entorno y plan                                      | `paso-00` |
+| 01   | Arquitectura y factores                                          | `paso-01` |
+| 02   | JDL y backend JHipster 8.11 con Postgres                         | `paso-02` |
+| 03   | Reglas de negocio: mover, límite WIP, vencidas, log `TASK_MOVED` | `paso-03` |
+| 04   | Tests unitarios propios                                          | `paso-04` |
+| 05   | Tres tests E2E de Cypress (dos con login por API)                | `paso-05` |
+| 06   | Docker Compose: Postgres, app e Ionic                            | `paso-06` |
+| 07   | Logs con ELK y dashboard de Kibana                               | `paso-07` |
+| 08   | App Ionic y comentarios por tarea (`/api/tasks/{id}/comments`)   | `paso-08` |
+
+### Falta
+
+1. **Paso 09 — PWA sin conexión** (requisito 7), sobre `kanban-ionic/`: manifest, íconos y service worker; caché de la API con URLs relativas; aviso "Sin conexión"; escritura deshabilitada; captura de la app offline.
+2. **Paso 10 — Jenkins y DockerHub** (requisito 8): `docker/jenkins.yml` y `Jenkinsfile`. **Antes hace falta** una cuenta de DockerHub y un token de acceso, que se carga directamente en Jenkins (no va al repo ni al chat).
+3. **Paso 11 — Cierre:** capturas que faltan (Cypress, pipeline, DockerHub), README final y prueba desde un `git clone` limpio.
+
+### A revisar antes de entregar
+
+- Cambiar el asignado de una tarea con `PATCH` probablemente falle, como fallaba el cambio de columna. Sin probar.
+- ELK no pide contraseña, y Filebeat corre como root, sin SELinux y con el socket de Docker ([paso 07](paso-07-logs-elk.md)).
+- El usuario `admin`/`admin` también existe en el perfil de producción.
+- El recorrido automatizado de la app Ionic fue temporal: no hay E2E de Ionic versionado.
+- Siguen sin tildar las dos reglas de la sección D: no copiar `kanban-isa` y revisión de secretos.
+
+### Para retomar
+
+```bash
+docker compose -f docker/app.yml up -d --build --wait   # web :8080, Ionic :8100
+docker compose -f docker/elk.yml up -d --wait           # Kibana :5601 (opcional, usa unos 4 GB)
+```
+
+Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúmenes. La imagen de la app se reconstruye con `./mvnw -Pprod -DskipTests clean package jib:dockerBuild`.
+
+---
+
 ## A. Entorno y repositorio (pasos 0–1)
 
 | ✔  | Ítem                                                                            | Cómo se valida                                          |
