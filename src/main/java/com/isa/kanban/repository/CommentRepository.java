@@ -17,6 +17,8 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     @Query("select comment from Comment comment where comment.author.login = ?#{authentication.name}")
     List<Comment> findByAuthorIsCurrentUser();
 
+    List<Comment> findByTaskIdOrderByCreatedAtAsc(Long taskId);
+
     default Optional<Comment> findOneWithEagerRelationships(Long id) {
         return this.findOneWithToOneRelationships(id);
     }
