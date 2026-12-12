@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Open Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/>
+  </marker>
+  <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#01507D"/>
+  </marker>
+  <filter id="sh" x="-5%" y="-5%" width="110%" height="120%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+<rect x="30" y="30" width="430" height="820" rx="16" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="48" y="16" width="247.6" height="28" rx="14" fill="#EF6C00"/>
+<text x="60" y="35" font-size="14" font-weight="700" fill="#fff">CI/CD · docker/jenkins.yml</text><rect x="520" y="200" width="640" height="450" rx="16" fill="#EAF3FA" stroke="#01507D" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="734" y="186" width="256.2" height="28" rx="14" fill="#01507D"/>
+<text x="746" y="205" font-size="14" font-weight="700" fill="#fff">Aplicación · docker/app.yml</text><rect x="1220" y="200" width="350" height="650" rx="16" fill="#F1F8E9" stroke="#7CB342" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="1238" y="186" width="204.6" height="28" rx="14" fill="#7CB342"/>
+<text x="1250" y="205" font-size="14" font-weight="700" fill="#fff">Logs · docker/elk.yml</text><g filter="url(#sh)">
+  <rect x="60" y="70" width="370" height="90" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="60" y="70" width="8" height="90" rx="4" fill="#EF6C00"/>
+</g>
+<text x="82" y="104" font-size="19" font-weight="700" fill="#1F2933">Desarrollador</text><text x="82" y="130" font-size="15" fill="#52606D">git push al repositorio</text><g filter="url(#sh)">
+  <rect x="60" y="210" width="370" height="90" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="60" y="210" width="8" height="90" rx="4" fill="#EF6C00"/>
+</g>
+<text x="82" y="244" font-size="19" font-weight="700" fill="#1F2933">GitHub</text><text x="82" y="270" font-size="15" fill="#52606D">Repositorio con Jenkinsfile</text><g filter="url(#sh)">
+  <rect x="60" y="350" width="370" height="200" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="60" y="350" width="8" height="200" rx="4" fill="#EF6C00"/>
+</g><text x="82" y="376" font-size="13" font-weight="700" fill="#EF6C00" letter-spacing="1">REQ 8</text>
+<text x="82" y="402" font-size="19" font-weight="700" fill="#1F2933">Jenkins</text><text x="82" y="428" font-size="15" fill="#52606D">1. Checkout (Pipeline from SCM)</text><text x="82" y="450" font-size="15" fill="#52606D">2. Unit tests (JUnit + reporte)</text><text x="82" y="472" font-size="15" fill="#52606D">3. Build -Pprod</text><text x="82" y="494" font-size="15" fill="#52606D">4. Imagen con Jib</text><text x="82" y="516" font-size="15" fill="#52606D">5. Push a DockerHub</text><g filter="url(#sh)">
+  <rect x="60" y="600" width="370" height="110" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="60" y="600" width="8" height="110" rx="4" fill="#EF6C00"/>
+</g>
+<text x="82" y="634" font-size="19" font-weight="700" fill="#1F2933">DockerHub</text><text x="82" y="660" font-size="15" fill="#52606D">usuario/kanban:{build}</text><text x="82" y="682" font-size="15" fill="#52606D">usuario/kanban:latest</text><path d="M245,160 L245,208" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M245,300 L245,348" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="170.39999999999998" y="311" width="149.20000000000002" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="245" y="328" font-size="13" fill="#1F2933" text-anchor="middle">poll SCM / webhook</text><path d="M245,550 L245,598" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><g filter="url(#sh)">
+  <rect x="560" y="60" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="560" y="60" width="8" height="100" rx="4" fill="#0D96E0"/>
+</g>
+<text x="582" y="94" font-size="19" font-weight="700" fill="#1F2933">Administrador</text><text x="582" y="120" font-size="15" fill="#52606D">Navegador web</text><g filter="url(#sh)">
+  <rect x="880" y="60" width="260" height="100" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="60" width="8" height="100" rx="4" fill="#0D96E0"/>
+</g>
+<text x="902" y="94" font-size="19" font-weight="700" fill="#1F2933">Usuario móvil</text><text x="902" y="120" font-size="15" fill="#52606D">PWA · caché offline (SW)</text><g filter="url(#sh)">
+  <rect x="560" y="250" width="260" height="160" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="560" y="250" width="8" height="160" rx="4" fill="#01507D"/>
+</g><text x="582" y="276" font-size="13" font-weight="700" fill="#01507D" letter-spacing="1">REQ 1 · JHIPSTER</text>
+<text x="582" y="302" font-size="19" font-weight="700" fill="#1F2933">kanban-app</text><text x="582" y="328" font-size="15" fill="#52606D">Spring Boot + Angular</text><text x="582" y="350" font-size="15" fill="#52606D">API REST · JWT</text><text x="582" y="372" font-size="15" fill="#52606D">Puerto 8080</text><g filter="url(#sh)">
+  <rect x="880" y="250" width="260" height="160" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="250" width="8" height="160" rx="4" fill="#01507D"/>
+</g><text x="902" y="276" font-size="13" font-weight="700" fill="#01507D" letter-spacing="1">REQ 6 · 7</text>
+<text x="902" y="302" font-size="19" font-weight="700" fill="#1F2933">kanban-ionic</text><text x="902" y="328" font-size="15" fill="#52606D">nginx + build Ionic</text><text x="902" y="350" font-size="15" fill="#52606D">Proxy /api → app</text><text x="902" y="372" font-size="15" fill="#52606D">Puerto 4200</text><g filter="url(#sh)">
+  <rect x="560" y="500" width="260" height="110" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="560" y="500" width="8" height="110" rx="4" fill="#01507D"/>
+</g>
+<text x="582" y="534" font-size="19" font-weight="700" fill="#1F2933">PostgreSQL</text><text x="582" y="560" font-size="15" fill="#52606D">Base de datos (prod)</text><text x="582" y="582" font-size="15" fill="#52606D">Volumen persistente</text><g filter="url(#sh)">
+  <rect x="880" y="500" width="260" height="110" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="500" width="8" height="110" rx="4" fill="#6A1B9A"/>
+</g><text x="902" y="526" font-size="13" font-weight="700" fill="#6A1B9A" letter-spacing="1">REQ 3</text>
+<text x="902" y="552" font-size="19" font-weight="700" fill="#1F2933">Cypress E2E</text><text x="902" y="578" font-size="15" fill="#52606D">3 tests · 2 con</text><text x="902" y="600" font-size="15" fill="#52606D">login por API</text><path d="M690,160 L690,248" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="645" y="165" width="90" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="690" y="182" font-size="13" fill="#1F2933" text-anchor="middle">HTTP :8080</text><path d="M1010,160 L1010,248" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="965" y="165" width="90" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="1010" y="182" font-size="13" fill="#1F2933" text-anchor="middle">HTTP :4200</text><path d="M878,330 L822,330" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="827.2" y="287" width="45.6" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="850" y="304" font-size="13" fill="#1F2933" text-anchor="middle">/api</text><path d="M690,410 L690,498" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="667.2" y="441" width="45.6" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="690" y="458" font-size="13" fill="#1F2933" text-anchor="middle">JDBC</text><path d="M880,580 L850,580 L850,455 L790,455 L790,412" fill="none" stroke="#7B8794" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arr)"/><rect x="760.6" y="442" width="178.8" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="850" y="459" font-size="13" fill="#1F2933" text-anchor="middle">POST /api/authenticate</text><path d="M430,655 L490,655 L490,330 L558,330" fill="none" stroke="#01507D" stroke-width="2.2"  marker-end="url(#arrB)"/><rect x="441.3" y="487" width="97.4" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="490" y="504" font-size="13" fill="#1F2933" text-anchor="middle">docker pull</text><g filter="url(#sh)">
+  <rect x="1250" y="240" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="1250" y="240" width="8" height="100" rx="4" fill="#7CB342"/>
+</g>
+<text x="1272" y="274" font-size="19" font-weight="700" fill="#1F2933">Filebeat</text><text x="1272" y="300" font-size="15" fill="#52606D">Lee logs de contenedores</text><g filter="url(#sh)">
+  <rect x="1250" y="390" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="1250" y="390" width="8" height="100" rx="4" fill="#7CB342"/>
+</g>
+<text x="1272" y="424" font-size="19" font-weight="700" fill="#1F2933">Logstash</text><text x="1272" y="450" font-size="15" fill="#52606D">Parsea JSON · normaliza</text><g filter="url(#sh)">
+  <rect x="1250" y="540" width="290" height="100" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="1250" y="540" width="8" height="100" rx="4" fill="#7CB342"/>
+</g>
+<text x="1272" y="574" font-size="19" font-weight="700" fill="#1F2933">Elasticsearch</text><text x="1272" y="600" font-size="15" fill="#52606D">Índice kanban-logs-*</text><g filter="url(#sh)">
+  <rect x="1250" y="690" width="290" height="120" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="1250" y="690" width="8" height="120" rx="4" fill="#7CB342"/>
+</g><text x="1272" y="716" font-size="13" font-weight="700" fill="#7CB342" letter-spacing="1">REQ 5</text>
+<text x="1272" y="742" font-size="19" font-weight="700" fill="#1F2933">Kibana</text><text x="1272" y="768" font-size="15" fill="#52606D">Dashboard por nivel</text><text x="1272" y="790" font-size="15" fill="#52606D">Búsqueda TASK_MOVED</text><path d="M1395,340 L1395,388" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M1395,490 L1395,538" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M1395,640 L1395,688" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M1162,290 L1248,290" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><rect x="1167.2" y="277" width="45.6" height="24" rx="12" fill="#fff" stroke="#D9E2EC"/>
+<text x="1190" y="294" font-size="13" fill="#1F2933" text-anchor="middle">logs</text><text x="520" y="700" font-size="14" font-weight="700" fill="#1F2933">Requisitos de la cátedra cubiertos</text><rect x="520" y="718" width="16" height="16" rx="4" fill="#01507D"/>
+<text x="546" y="731" font-size="14" fill="#52606D">Req 1, 4 · app JHipster desplegada en Docker</text><rect x="520" y="744" width="16" height="16" rx="4" fill="#0D96E0"/>
+<text x="546" y="757" font-size="14" fill="#52606D">Req 6, 7 · clientes web y PWA</text><rect x="520" y="770" width="16" height="16" rx="4" fill="#6A1B9A"/>
+<text x="546" y="783" font-size="14" fill="#52606D">Req 2, 3 · tests (unitarios en Jenkins, E2E Cypress)</text><rect x="520" y="796" width="16" height="16" rx="4" fill="#7CB342"/>
+<text x="546" y="809" font-size="14" fill="#52606D">Req 5 · centralización de logs ELK</text><rect x="520" y="822" width="16" height="16" rx="4" fill="#EF6C00"/>
+<text x="546" y="835" font-size="14" fill="#52606D">Req 8 · integración continua</text>
+</svg>

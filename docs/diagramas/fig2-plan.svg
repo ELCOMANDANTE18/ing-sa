@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" font-family="Open Sans, Liberation Sans, Arial, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/>
+  </marker>
+  <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#01507D"/>
+  </marker>
+  <filter id="sh" x="-5%" y="-5%" width="110%" height="120%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1600" height="720" fill="#FFFFFF"/>
+<rect x="20" y="80" width="1560" height="180" rx="14" fill="#F3E5F5"/>
+<text x="44" y="176" font-size="17" font-weight="700" fill="#6A1B9A">Calidad y CI</text><rect x="20" y="280" width="1560" height="180" rx="14" fill="#F1F8E9"/>
+<text x="44" y="376" font-size="17" font-weight="700" fill="#7CB342">Infraestructura</text><rect x="20" y="480" width="1560" height="180" rx="14" fill="#EAF3FA"/>
+<text x="44" y="576" font-size="17" font-weight="700" fill="#0D96E0">App móvil</text><text x="350" y="50" font-size="16" font-weight="700" fill="#01507D" text-anchor="middle">Etapa 1</text><text x="690" y="50" font-size="16" font-weight="700" fill="#01507D" text-anchor="middle">Etapa 2</text><text x="1030" y="50" font-size="16" font-weight="700" fill="#01507D" text-anchor="middle">Etapa 3</text><text x="1370" y="50" font-size="16" font-weight="700" fill="#01507D" text-anchor="middle">Etapa 4</text><g filter="url(#sh)">
+  <rect x="200" y="205" width="300" height="330" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="200" y="205" width="8" height="330" rx="4" fill="#01507D"/>
+</g><text x="222" y="231" font-size="13" font-weight="700" fill="#01507D" letter-spacing="1">REQ 1</text>
+<text x="222" y="257" font-size="19" font-weight="700" fill="#1F2933">Modelo y backend</text><text x="222" y="283" font-size="15" fill="#52606D">Escribir kanban.jdl</text><text x="222" y="305" font-size="15" fill="#52606D">jhipster jdl kanban.jdl</text><text x="222" y="327" font-size="15" fill="#52606D">Endpoint /move + WIP</text><text x="222" y="349" font-size="15" fill="#52606D">Reordenamiento y overdue</text><text x="222" y="371" font-size="15" fill="#52606D">Log TASK_MOVED</text><text x="222" y="393" font-size="15" fill="#52606D">Datos de ejemplo (seed)</text><g filter="url(#sh)">
+  <rect x="540" y="95" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="540" y="95" width="8" height="150" rx="4" fill="#6A1B9A"/>
+</g><text x="562" y="121" font-size="13" font-weight="700" fill="#6A1B9A" letter-spacing="1">REQ 2 · 3</text>
+<text x="562" y="147" font-size="19" font-weight="700" fill="#1F2933">Tests</text><text x="562" y="173" font-size="15" fill="#52606D">2 tests unitarios (Mockito)</text><text x="562" y="195" font-size="15" fill="#52606D">3 tests Cypress</text><text x="562" y="217" font-size="15" fill="#52606D">2 con login por API</text><g filter="url(#sh)">
+  <rect x="540" y="295" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="540" y="295" width="8" height="150" rx="4" fill="#7CB342"/>
+</g><text x="562" y="321" font-size="13" font-weight="700" fill="#7CB342" letter-spacing="1">REQ 4</text>
+<text x="562" y="347" font-size="19" font-weight="700" fill="#1F2933">Docker</text><text x="562" y="373" font-size="15" fill="#52606D">Jib + app.yml + Postgres</text><text x="562" y="395" font-size="15" fill="#52606D">Healthchecks · .env</text><text x="562" y="417" font-size="15" fill="#52606D">Un solo comando</text><g filter="url(#sh)">
+  <rect x="540" y="495" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="540" y="495" width="8" height="150" rx="4" fill="#0D96E0"/>
+</g><text x="562" y="521" font-size="13" font-weight="700" fill="#0D96E0" letter-spacing="1">REQ 6</text>
+<text x="562" y="547" font-size="19" font-weight="700" fill="#1F2933">App Ionic</text><text x="562" y="573" font-size="15" fill="#52606D">Login JWT + interceptor</text><text x="562" y="595" font-size="15" fill="#52606D">Tableros, columnas, tareas</text><text x="562" y="617" font-size="15" fill="#52606D">Mover tarea / error WIP</text><g filter="url(#sh)">
+  <rect x="880" y="95" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="95" width="8" height="150" rx="4" fill="#EF6C00"/>
+</g><text x="902" y="121" font-size="13" font-weight="700" fill="#EF6C00" letter-spacing="1">REQ 8</text>
+<text x="902" y="147" font-size="19" font-weight="700" fill="#1F2933">Jenkins</text><text x="902" y="173" font-size="15" fill="#52606D">Pipeline from SCM</text><text x="902" y="195" font-size="15" fill="#52606D">Tests + build + Jib</text><text x="902" y="217" font-size="15" fill="#52606D">Push a DockerHub</text><g filter="url(#sh)">
+  <rect x="880" y="295" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="295" width="8" height="150" rx="4" fill="#7CB342"/>
+</g><text x="902" y="321" font-size="13" font-weight="700" fill="#7CB342" letter-spacing="1">REQ 5</text>
+<text x="902" y="347" font-size="19" font-weight="700" fill="#1F2933">ELK</text><text x="902" y="373" font-size="15" fill="#52606D">Logs JSON + Filebeat</text><text x="902" y="395" font-size="15" fill="#52606D">Logstash → Elasticsearch</text><text x="902" y="417" font-size="15" fill="#52606D">Dashboard Kibana</text><g filter="url(#sh)">
+  <rect x="880" y="495" width="300" height="150" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="880" y="495" width="8" height="150" rx="4" fill="#0D96E0"/>
+</g><text x="902" y="521" font-size="13" font-weight="700" fill="#0D96E0" letter-spacing="1">REQ 7</text>
+<text x="902" y="547" font-size="19" font-weight="700" fill="#1F2933">PWA offline</text><text x="902" y="573" font-size="15" fill="#52606D">@angular/pwa + manifest</text><text x="902" y="595" font-size="15" fill="#52606D">dataGroups /api relativos</text><text x="902" y="617" font-size="15" fill="#52606D">Banner sin conexión</text><g filter="url(#sh)">
+  <rect x="1220" y="205" width="330" height="330" rx="10" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <rect x="1220" y="205" width="8" height="330" rx="4" fill="#01507D"/>
+</g><text x="1242" y="231" font-size="13" font-weight="700" fill="#01507D" letter-spacing="1">CIERRE</text>
+<text x="1242" y="257" font-size="19" font-weight="700" fill="#1F2933">Entrega y defensa</text><text x="1242" y="283" font-size="15" fill="#52606D">README completo</text><text x="1242" y="305" font-size="15" fill="#52606D">Capturas / video</text><text x="1242" y="327" font-size="15" fill="#52606D">Imagen en DockerHub</text><text x="1242" y="349" font-size="15" fill="#52606D">Demo: offline, Kibana,</text><text x="1242" y="371" font-size="15" fill="#52606D">pipeline y Cypress</text><path d="M500,260 L520,260 L520,170 L538,170" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M500,370 L538,370" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M500,480 L520,480 L520,570 L538,570" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M840,170 L878,170" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M840,370 L878,370" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M840,570 L878,570" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M840,335 L860,335 L860,215 L878,215" fill="none" stroke="#7B8794" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arr)"/><path d="M1180,170 L1200,170 L1200,260 L1218,260" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M1180,370 L1218,370" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><path d="M1180,570 L1200,570 L1200,480 L1218,480" fill="none" stroke="#7B8794" stroke-width="2.2"  marker-end="url(#arr)"/><text x="200" y="700" font-size="14" fill="#52606D">Flecha continua: depende de la etapa anterior · Flecha punteada: Jenkins necesita la imagen Jib definida en Docker · Las tres filas de la etapa 2 se pueden hacer en paralelo.</text>
+</svg>
