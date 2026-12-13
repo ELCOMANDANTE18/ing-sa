@@ -6,7 +6,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 
 | Paso | Clase / tema                         | Resultado                                                                                 | Req. | Estado   |
 | ---- | ------------------------------------ | ----------------------------------------------------------------------------------------- | ---- | -------- |
-| 00   | —                                    | Repo, `.gitignore`, README, estructura                                                    | —    | ✅ hecho |
+| 00   | —                                    | [Repo, `.gitignore`, README, estructura](paso-00-repositorio.md)                          | —    | ✅ hecho |
 | 01   | C1 (12 factores) y C2 (arquitectura) | [Decisión de monolito JHipster, factores mapeados](paso-01-arquitectura-y-12-factores.md) | —    | ✅ hecho |
 | 02   | C3 (JHipster) y OWASP                | [`kanban.jdl` generado, JWT y validaciones](paso-02-jhipster-y-seguridad.md)              | 1    | ✅ hecho |
 | 03   | Lógica de negocio                    | [RN-1..RN-6 (`move`, WIP, reordenamiento)](paso-03-logica-de-negocio.md)                  | 1b   | ✅ hecho |

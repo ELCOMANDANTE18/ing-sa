@@ -29,15 +29,13 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 ### Falta
 
 1. **Paso 10 — Jenkins y DockerHub** (requisito 8): los archivos están y el pipeline pasó contra un registro local. **Falta** crear el token en DockerHub, cargarlo en Jenkins como `dockerhub-credentials` y correr el job ([paso 10](paso-10-jenkins.md)).
-2. **Paso 11 — Cierre:** ya están el README, la prueba desde un clone limpio y la captura de Cypress ([paso 11](paso-11-cierre.md)). Faltan las capturas del pipeline y de DockerHub, la revisión de secretos y de no haber copiado la referencia, y probar el `PATCH` del asignado.
+2. **Paso 11 — Cierre:** solo faltan las capturas del pipeline y de DockerHub ([paso 11](paso-11-cierre.md)).
 
 ### A revisar antes de entregar
 
-- Cambiar el asignado de una tarea con `PATCH` probablemente falle, como fallaba el cambio de columna. Sin probar.
 - ELK no pide contraseña, y Filebeat corre como root, sin SELinux y con el socket de Docker ([paso 07](paso-07-logs-elk.md)).
 - El usuario `admin`/`admin` también existe en el perfil de producción.
 - El recorrido automatizado de la app Ionic fue temporal: no hay E2E de Ionic versionado.
-- Siguen sin tildar las dos reglas de la sección D: no copiar `kanban-isa` y revisión de secretos.
 
 ### Para retomar
 
@@ -161,7 +159,7 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 | [x] | Captura: dashboard de Kibana                                                                 |
 | [x] | Captura: app Ionic offline                                                                   |
 | [x] | Captura: corrida de Cypress                                                                  |
-| [ ] | Una documentación `docs/paso-NN-*.md` por cada paso, con teoría + práctica                   |
+| [x] | Una documentación `docs/paso-NN-*.md` por cada paso, con teoría + práctica                   |
 | [x] | Una prueba de punta a punta desde cero: `git clone` → levantar todo siguiendo solo el README |
 
 ## D. Reglas transversales (aplican a todos los pasos)
@@ -170,5 +168,5 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 | --- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | [x] | Toda decisión se contrasta con la consigna (ver D2/D3 en `PLAN.md`)                                                                |
 | [x] | Commits con formato Conventional Commits (desde el paso 02); tag `paso-NN` al cerrar cada paso                                     |
-| [ ] | El proyecto no copia `referencia/kanban-isa` (consigna §10: modelo, lógica, tests, login por API, offline, compose y logs propios) |
-| [ ] | Ningún secreto versionado (`git log -p \| grep -iE "password\|secret\|token"` revisado antes de cada push)                         |
+| [x] | El proyecto no copia `referencia/kanban-isa` (consigna §10: modelo, lógica, tests, login por API, offline, compose y logs propios) |
+| [x] | Ningún secreto versionado (`git log -p \| grep -iE "password\|secret\|token"` revisado antes de cada push)                         |

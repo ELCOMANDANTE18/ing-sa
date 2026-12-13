@@ -30,3 +30,44 @@ La imagen es el resumen que imprimió Cypress, convertido a PNG:
 - Pedía "Node 22 o superior"; la app Ionic necesita 22.22.3 o 24.15.
 - No pedía completar `JENKINS_ADMIN_PASSWORD`.
 - No avisaba que Docker y desarrollo usan los mismos puertos. Con los dos levantados, `localhost:8100` puede mostrar uno u otro.
+
+## 2. Revisión de secretos (2026-12-13)
+
+`gitleaks` 8.28.0 sobre los 28 commits, más la búsqueda en el historial de las claves reales de `docker/.env`.
+
+| Hallazgo                                               | Qué es                                                                           |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Claves de `docker/.env`                                | no aparecen en ningún commit                                                     |
+| `.env`, certificados y llaveros                        | ninguno versionado                                                               |
+| Dos claves JWT en `src/test/`                          | generadas por JHipster, solo para tests                                          |
+| Clave en `src/main/docker/jhipster-control-center.yml` | la misma de los tests; **se reemplazó por una variable** (sigue en el historial) |
+
+## 3. Que no se haya copiado la referencia
+
+Comparación línea por línea de los 107 archivos propios o modificados contra `kanban-isa`.
+
+| Categoría (consigna §10) | Coincidencia máxima por archivo |
+| ------------------------ | ------------------------------- |
+| Modelo (`kanban.jdl`)    | 24 %                            |
+| Lógica de negocio        | 26 %                            |
+| Tests propios            | 34 %                            |
+| Compose                  | 26 %                            |
+| Logs                     | 25 %                            |
+
+Son líneas genéricas (imports, llaves, claves de YAML).
+Los archivos que sí coinciden casi enteros son andamiaje de las mismas herramientas (Ionic CLI, JHipster, `ng add`): `pom.xml`, `application-prod.yml`, `.editorconfig`, `tsconfig`.
+
+## 4. `PATCH` que cambiaba una relación
+
+El mapper generado, en vez de apuntar a otra fila, le cambiaba el `id` a la que ya estaba cargada.
+
+| `PATCH`                                                               | Antes                          |
+| --------------------------------------------------------------------- | ------------------------------ |
+| Asignado de una tarea                                                 | respondía 200 y no cambiaba    |
+| Asignar una tarea sin asignado                                        | respondía con el `login` vacío |
+| Dueño del tablero, tablero de columna, tarea y autor de un comentario | error del servidor             |
+
+Los cuatro servicios ahora asignan la referencia antes de usar el mapper (la columna de la tarea ya se hacía así, [paso 03](paso-03-logica-de-negocio.md)).
+Lo cubre `PatchRelationshipIT` (7 casos). Total: 73 unitarios y 244 de integración, sin fallos.
+
+Con `PATCH` no se puede quitar un asignado: un campo vacío se ignora. Para eso está `PUT`.
