@@ -1,0 +1,26 @@
+# Integración continua: docker compose -f docker/jenkins.yml up -d --build --wait
+# Jenkins queda en http://localhost:8081 (usuario admin, clave JENKINS_ADMIN_PASSWORD de docker/.env).
+# No monta el socket de Docker: Jib publica la imagen directo en el registro.
+name: kanban-ci
+services:
+  jenkins:
+    build: ./jenkins
+    image: kanban-jenkins:2.580.3
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?completar en docker/.env}
+      KANBAN_REPO_URL: ${KANBAN_REPO_URL:-https://github.com/ELCOMANDANTE18/ing-sa.git}
+    ports:
+      - 127.0.0.1:8081:8080
+    volumes:
+      # Jobs, credenciales y repositorio de Maven sobreviven al contenedor
+      - jenkins-home:/var/jenkins_home
+    healthcheck:
+      test: ['CMD', 'curl', '-fs', 'http://localhost:8080/login']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  jenkins-home:
