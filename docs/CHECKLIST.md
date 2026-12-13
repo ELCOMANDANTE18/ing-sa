@@ -29,7 +29,7 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 ### Falta
 
 1. **Paso 10 — Jenkins y DockerHub** (requisito 8): los archivos están y el pipeline pasó contra un registro local. **Falta** crear el token en DockerHub, cargarlo en Jenkins como `dockerhub-credentials` y correr el job ([paso 10](paso-10-jenkins.md)).
-2. **Paso 11 — Cierre:** capturas que faltan (Cypress, pipeline, DockerHub), README final y prueba desde un `git clone` limpio.
+2. **Paso 11 — Cierre:** ya están el README, la prueba desde un clone limpio y la captura de Cypress ([paso 11](paso-11-cierre.md)). Faltan las capturas del pipeline y de DockerHub, la revisión de secretos y de no haber copiado la referencia, y probar el `PATCH` del asignado.
 
 ### A revisar antes de entregar
 
@@ -155,14 +155,14 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 
 | ✔  | Ítem                                                                                         |
 | --- | -------------------------------------------------------------------------------------------- |
-| [ ] | `README` con cómo levantar todo, credenciales de prueba y URLs                               |
+| [x] | `README` con cómo levantar todo, credenciales de prueba y URLs                               |
 | [ ] | Captura: pipeline verde                                                                      |
 | [ ] | Captura: imagen en DockerHub                                                                 |
 | [x] | Captura: dashboard de Kibana                                                                 |
 | [x] | Captura: app Ionic offline                                                                   |
-| [ ] | Captura: corrida de Cypress                                                                  |
+| [x] | Captura: corrida de Cypress                                                                  |
 | [ ] | Una documentación `docs/paso-NN-*.md` por cada paso, con teoría + práctica                   |
-| [ ] | Una prueba de punta a punta desde cero: `git clone` → levantar todo siguiendo solo el README |
+| [x] | Una prueba de punta a punta desde cero: `git clone` → levantar todo siguiendo solo el README |
 
 ## D. Reglas transversales (aplican a todos los pasos)
 
