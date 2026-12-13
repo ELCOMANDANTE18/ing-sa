@@ -3,7 +3,7 @@
 Kanban con tableros de columnas configurables y límite WIP.
 Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 
-> Estado: **paso 9** completado (PWA sin conexión); sigue el paso 10 (Jenkins y DockerHub). Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
+> Estado: **paso 9** completado (PWA sin conexión); paso 10 (Jenkins y DockerHub) en curso. Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
 
 ## Documentación
 
@@ -41,6 +41,14 @@ docker compose -f docker/elk.yml up -d --wait             # Kibana en http://loc
 ```
 
 Sin autenticación: solo para uso local. Ver [`docs/paso-07`](docs/paso-07-logs-elk.md).
+
+### Jenkins
+
+```bash
+docker compose -f docker/jenkins.yml up -d --build --wait  # http://localhost:8081, usuario admin
+```
+
+La clave es `JENKINS_ADMIN_PASSWORD` de `docker/.env`. Para publicar hay que cargar la credencial de DockerHub: [`docs/paso-10`](docs/paso-10-jenkins.md).
 
 ### App Ionic
 

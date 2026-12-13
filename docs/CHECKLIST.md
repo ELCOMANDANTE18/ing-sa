@@ -28,7 +28,7 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 
 ### Falta
 
-1. **Paso 10 — Jenkins y DockerHub** (requisito 8): `docker/jenkins.yml` y `Jenkinsfile`. **Antes hace falta** una cuenta de DockerHub y un token de acceso, que se carga directamente en Jenkins (no va al repo ni al chat).
+1. **Paso 10 — Jenkins y DockerHub** (requisito 8): los archivos están y el pipeline pasó contra un registro local. **Falta** crear el token en DockerHub, cargarlo en Jenkins como `dockerhub-credentials` y correr el job ([paso 10](paso-10-jenkins.md)).
 2. **Paso 11 — Cierre:** capturas que faltan (Cypress, pipeline, DockerHub), README final y prueba desde un `git clone` limpio.
 
 ### A revisar antes de entregar
@@ -146,8 +146,8 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 
 | ✔  | Ítem                                                                            | Cómo se valida                       |
 | --- | ------------------------------------------------------------------------------- | ------------------------------------ |
-| [ ] | `docker/jenkins.yml` levanta Jenkins                                            | UI en `:8081` o puerto definido      |
-| [ ] | `Jenkinsfile`: checkout, tests + `junit`, build prod, Jib                       | revisión del archivo                 |
+| [x] | `docker/jenkins.yml` levanta Jenkins                                            | UI en `:8081` o puerto definido      |
+| [x] | `Jenkinsfile`: checkout, tests + `junit`, build prod, Jib                       | revisión del archivo                 |
 | [ ] | Credenciales `dockerhub-credentials` en Jenkins, no en el repo                  | `grep -ri dockerhub` sin secretos    |
 | [ ] | **Criterio:** `git push` dispara el pipeline y publica `usuario/kanban:<build>` | pipeline verde + imagen en DockerHub |
 

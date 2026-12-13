@@ -4,20 +4,20 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Commits con Conventional C
 
 ## Seguimiento
 
-| Paso | Tema                                   | Req. consigna | Estado | Entregable                                                  |
-| ---- | -------------------------------------- | ------------- | ------ | ----------------------------------------------------------- |
-| 00   | Repositorio y estructura base          | —             | ✅     | tag `paso-00`                                               |
-| 01   | Arquitectura y 12 factores (C1, C2)    | —             | ✅     | `docs/paso-01-arquitectura-y-12-factores.md`                |
-| 02   | JHipster + JDL + seguridad (C3, OWASP) | 1             | ✅     | [`paso-02`](paso-02-jhipster-y-seguridad.md), tag `paso-02` |
-| 03   | Lógica de negocio RN-1..RN-6           | 1b            | ✅     | [`paso-03`](paso-03-logica-de-negocio.md), tag `paso-03`    |
-| 04   | Tests unitarios (C4)                   | 2             | ✅     | [`paso-04`](paso-04-pruebas-unitarias.md), tag `paso-04`    |
-| 05   | Tests E2E Cypress (C5)                 | 3             | ✅     | [`paso-05`](paso-05-pruebas-e2e-cypress.md), tag `paso-05`  |
-| 06   | Docker compose                         | 4             | ✅     | [`paso-06`](paso-06-docker.md), tag `paso-06`               |
-| 07   | Logs ELK (C7)                          | 5             | ✅     | [`paso-07`](paso-07-logs-elk.md), tag `paso-07`             |
-| 08   | App Ionic                              | 6             | ✅     | [`paso-08`](paso-08-ionic.md), tag `paso-08`                |
-| 09   | PWA offline (C6)                       | 7             | ✅     | [`paso-09`](paso-09-pwa.md), tag `paso-09`                  |
-| 10   | Jenkins + DockerHub (C10)              | 8             | ⬜     | `Jenkinsfile`, imagen publicada                             |
-| 11   | Cierre: README, capturas, defensa      | —             | ⬜     | entregables del punto 11 de la consigna                     |
+| Paso | Tema                                   | Req. consigna | Estado | Entregable                                                   |
+| ---- | -------------------------------------- | ------------- | ------ | ------------------------------------------------------------ |
+| 00   | Repositorio y estructura base          | —             | ✅     | tag `paso-00`                                                |
+| 01   | Arquitectura y 12 factores (C1, C2)    | —             | ✅     | `docs/paso-01-arquitectura-y-12-factores.md`                 |
+| 02   | JHipster + JDL + seguridad (C3, OWASP) | 1             | ✅     | [`paso-02`](paso-02-jhipster-y-seguridad.md), tag `paso-02`  |
+| 03   | Lógica de negocio RN-1..RN-6           | 1b            | ✅     | [`paso-03`](paso-03-logica-de-negocio.md), tag `paso-03`     |
+| 04   | Tests unitarios (C4)                   | 2             | ✅     | [`paso-04`](paso-04-pruebas-unitarias.md), tag `paso-04`     |
+| 05   | Tests E2E Cypress (C5)                 | 3             | ✅     | [`paso-05`](paso-05-pruebas-e2e-cypress.md), tag `paso-05`   |
+| 06   | Docker compose                         | 4             | ✅     | [`paso-06`](paso-06-docker.md), tag `paso-06`                |
+| 07   | Logs ELK (C7)                          | 5             | ✅     | [`paso-07`](paso-07-logs-elk.md), tag `paso-07`              |
+| 08   | App Ionic                              | 6             | ✅     | [`paso-08`](paso-08-ionic.md), tag `paso-08`                 |
+| 09   | PWA offline (C6)                       | 7             | ✅     | [`paso-09`](paso-09-pwa.md), tag `paso-09`                   |
+| 10   | Jenkins + DockerHub (C10)              | 8             | 🔄     | [`paso-10`](paso-10-jenkins.md); falta publicar en DockerHub |
+| 11   | Cierre: README, capturas, defensa      | —             | ⬜     | entregables del punto 11 de la consigna                      |
 
 ## Detalle de lo que sigue
 
