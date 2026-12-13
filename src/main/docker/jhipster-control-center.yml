@@ -42,7 +42,7 @@ services:
       - SPRING_PROFILES_ACTIVE=prod,api-docs,static
       - SPRING_SECURITY_USER_PASSWORD=admin
       # The token should have the same value than the one declared in you Spring configuration under the jhipster.security.authentication.jwt.base64-secret configuration's entry
-      - JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=M2RhYzhkMTc1OWZjMjExOGQxNjcxYmExZjlmMjAyMDVhZTZiOTI2ZDQ1YzA4ZjdhMzE3M2JiZmJlZWViMGQwZGVlNjU4NjZhZThiZjVjMTJjZjRmODMxYTViOWIwMGFmY2UyNzM2MmZhYjZkN2FlM2NkYzlhZGRkM2JkYjMyZDQ=
+      - JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=${JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET:?exportar la clave de docker/.env}
       - SPRING_CLOUD_DISCOVERY_CLIENT_SIMPLE_INSTANCES_KANBAN_0_URI=http://host.docker.internal:8080
       - LOGGING_FILE_NAME=/tmp/jhipster-control-center.log
     # If you want to expose these ports outside your dev PC,
