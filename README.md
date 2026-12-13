@@ -3,7 +3,7 @@
 Kanban con tableros de columnas configurables y límite WIP.
 Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 
-> Estado: **paso 8** completado (app Ionic y Docker completo); sigue el paso 9 (PWA sin conexión). Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
+> Estado: **paso 9** completado (PWA sin conexión); sigue el paso 10 (Jenkins y DockerHub). Avance en [`docs/PLAN.md`](docs/PLAN.md). El detalle de cada paso está en [`docs/00-indice.md`](docs/00-indice.md).
 
 ## Documentación
 
@@ -50,6 +50,6 @@ Con `docker/app.yml` queda en <http://localhost:8100>. Para desarrollarla (con l
 cd kanban-ionic && npm install && npm start
 ```
 
-Ver [`docs/paso-08`](docs/paso-08-ionic.md).
+Ver [`docs/paso-08`](docs/paso-08-ionic.md). El build de producción (el de Docker) funciona sin conexión: [`docs/paso-09`](docs/paso-09-pwa.md).
 
 Usuario de prueba: `admin` / `admin`. Detalles en [`docs/paso-02`](docs/paso-02-jhipster-y-seguridad.md) y en el README del generador, [`docs/JHIPSTER.md`](docs/JHIPSTER.md).

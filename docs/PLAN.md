@@ -15,7 +15,7 @@ Leyenda: ✅ hecho · 🔄 en curso · ⬜ pendiente. Commits con Conventional C
 | 06   | Docker compose                         | 4             | ✅     | [`paso-06`](paso-06-docker.md), tag `paso-06`               |
 | 07   | Logs ELK (C7)                          | 5             | ✅     | [`paso-07`](paso-07-logs-elk.md), tag `paso-07`             |
 | 08   | App Ionic                              | 6             | ✅     | [`paso-08`](paso-08-ionic.md), tag `paso-08`                |
-| 09   | PWA offline (C6)                       | 7             | ⬜     | service worker + `ngsw-config.json`                         |
+| 09   | PWA offline (C6)                       | 7             | ✅     | [`paso-09`](paso-09-pwa.md), tag `paso-09`                  |
 | 10   | Jenkins + DockerHub (C10)              | 8             | ⬜     | `Jenkinsfile`, imagen publicada                             |
 | 11   | Cierre: README, capturas, defensa      | —             | ⬜     | entregables del punto 11 de la consigna                     |
 

@@ -1,15 +1,15 @@
 # Checklist de validación
 
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
-Última revisión: 2026-12-12 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
+Última revisión: 2026-12-13 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 9 de 12 pasos completos · requisitos de la cátedra: 6 de 8.
+**Resumen:** 10 de 12 pasos completos · requisitos de la cátedra: 7 de 8.
 
 ---
 
-## Dónde quedamos (cierre del 2026-12-12)
+## Dónde quedamos (cierre del 2026-12-13)
 
-Todo lo hecho está en `main` en GitHub. El próximo es el **paso 09**.
+Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 
 ### Hecho
 
@@ -24,12 +24,12 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 09**.
 | 06   | Docker Compose: Postgres, app e Ionic                            | `paso-06` |
 | 07   | Logs con ELK y dashboard de Kibana                               | `paso-07` |
 | 08   | App Ionic y comentarios por tarea (`/api/tasks/{id}/comments`)   | `paso-08` |
+| 09   | PWA: la app Ionic abre y muestra el tablero sin conexión         | `paso-09` |
 
 ### Falta
 
-1. **Paso 09 — PWA sin conexión** (requisito 7), sobre `kanban-ionic/`: manifest, íconos y service worker; caché de la API con URLs relativas; aviso "Sin conexión"; escritura deshabilitada; captura de la app offline.
-2. **Paso 10 — Jenkins y DockerHub** (requisito 8): `docker/jenkins.yml` y `Jenkinsfile`. **Antes hace falta** una cuenta de DockerHub y un token de acceso, que se carga directamente en Jenkins (no va al repo ni al chat).
-3. **Paso 11 — Cierre:** capturas que faltan (Cypress, pipeline, DockerHub), README final y prueba desde un `git clone` limpio.
+1. **Paso 10 — Jenkins y DockerHub** (requisito 8): `docker/jenkins.yml` y `Jenkinsfile`. **Antes hace falta** una cuenta de DockerHub y un token de acceso, que se carga directamente en Jenkins (no va al repo ni al chat).
+2. **Paso 11 — Cierre:** capturas que faltan (Cypress, pipeline, DockerHub), README final y prueba desde un `git clone` limpio.
 
 ### A revisar antes de entregar
 
@@ -137,10 +137,10 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 
 | ✔  | Ítem                                                                              | Cómo se valida                       |
 | --- | --------------------------------------------------------------------------------- | ------------------------------------ |
-| [ ] | Manifest, íconos y service worker                                                 | `ng add @angular/pwa` aplicado       |
-| [ ] | `ngsw-config.json` con **URLs relativas** (`/api/...`)                            | revisión del archivo                 |
-| [ ] | Banner "Sin conexión — mostrando datos guardados"                                 | DevTools → Offline                   |
-| [ ] | **Criterio de defensa:** online → tablero → Offline → recargar → se ve el tablero | prueba manual en build de producción |
+| [x] | Manifest, íconos y service worker                                                 | `ng add @angular/pwa` aplicado       |
+| [x] | `ngsw-config.json` con **URLs relativas** (`/api/...`)                            | revisión del archivo                 |
+| [x] | Banner "Sin conexión — mostrando datos guardados"                                 | DevTools → Offline                   |
+| [x] | **Criterio de defensa:** online → tablero → Offline → recargar → se ve el tablero | prueba manual en build de producción |
 
 ### Req. 8 — Jenkins + DockerHub · paso 10
 
@@ -159,7 +159,7 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 | [ ] | Captura: pipeline verde                                                                      |
 | [ ] | Captura: imagen en DockerHub                                                                 |
 | [x] | Captura: dashboard de Kibana                                                                 |
-| [ ] | Captura: app Ionic offline                                                                   |
+| [x] | Captura: app Ionic offline                                                                   |
 | [ ] | Captura: corrida de Cypress                                                                  |
 | [ ] | Una documentación `docs/paso-NN-*.md` por cada paso, con teoría + práctica                   |
 | [ ] | Una prueba de punta a punta desde cero: `git clone` → levantar todo siguiendo solo el README |

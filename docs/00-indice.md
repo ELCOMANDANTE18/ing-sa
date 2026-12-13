@@ -15,7 +15,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 | 06   | Docker                               | [Compose separado en `docker/`](paso-06-docker.md)                                        | 4    | ✅ hecho  |
 | 07   | C7 (gestión de logs)                 | [ELK y dashboard Kibana](paso-07-logs-elk.md)                                             | 5    | ✅ hecho  |
 | 08   | Ionic                                | [App Ionic consumiendo la API](paso-08-ionic.md)                                          | 6    | ✅ hecho  |
-| 09   | C6 (PWA)                             | Service worker y modo offline                                                             | 7    | pendiente |
+| 09   | C6 (PWA)                             | [Service worker y modo offline](paso-09-pwa.md)                                           | 7    | ✅ hecho  |
 | 10   | C10 (CD y DevSecOps)                 | Jenkinsfile y publicación en DockerHub                                                    | 8    | pendiente |
 
 > Asignación de clases por nombre de archivo; se confirma al leer cada PDF.
