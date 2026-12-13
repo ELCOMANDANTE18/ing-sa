@@ -2,7 +2,11 @@ package com.isa.kanban.service;
 
 import com.isa.kanban.domain.Comment;
 import com.isa.kanban.repository.CommentRepository;
+import com.isa.kanban.repository.TaskRepository;
+import com.isa.kanban.repository.UserRepository;
 import com.isa.kanban.service.dto.CommentDTO;
+import com.isa.kanban.service.dto.TaskDTO;
+import com.isa.kanban.service.dto.UserDTO;
 import com.isa.kanban.service.mapper.CommentMapper;
 import java.util.LinkedList;
 import java.util.List;
@@ -28,9 +32,20 @@ public class CommentService {
 
     private final CommentMapper commentMapper;
 
-    public CommentService(CommentRepository commentRepository, CommentMapper commentMapper) {
+    private final TaskRepository taskRepository;
+
+    private final UserRepository userRepository;
+
+    public CommentService(
+        CommentRepository commentRepository,
+        CommentMapper commentMapper,
+        TaskRepository taskRepository,
+        UserRepository userRepository
+    ) {
         this.commentRepository = commentRepository;
         this.commentMapper = commentMapper;
+        this.taskRepository = taskRepository;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -71,6 +86,17 @@ public class CommentService {
         return commentRepository
             .findById(commentDTO.getId())
             .map(existingComment -> {
+                // Las relaciones se asignan acá: el mapper generado le cambiaría el id a la fila anterior
+                Optional.ofNullable(commentDTO.getTask())
+                    .map(TaskDTO::getId)
+                    .map(taskRepository::getReferenceById)
+                    .ifPresent(existingComment::setTask);
+                commentDTO.setTask(null);
+                Optional.ofNullable(commentDTO.getAuthor())
+                    .map(UserDTO::getId)
+                    .map(userRepository::getReferenceById)
+                    .ifPresent(existingComment::setAuthor);
+                commentDTO.setAuthor(null);
                 commentMapper.partialUpdate(existingComment, commentDTO);
 
                 return existingComment;

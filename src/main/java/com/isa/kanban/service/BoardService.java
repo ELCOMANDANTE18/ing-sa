@@ -2,7 +2,9 @@ package com.isa.kanban.service;
 
 import com.isa.kanban.domain.Board;
 import com.isa.kanban.repository.BoardRepository;
+import com.isa.kanban.repository.UserRepository;
 import com.isa.kanban.service.dto.BoardDTO;
+import com.isa.kanban.service.dto.UserDTO;
 import com.isa.kanban.service.mapper.BoardMapper;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -25,9 +27,12 @@ public class BoardService {
 
     private final BoardMapper boardMapper;
 
-    public BoardService(BoardRepository boardRepository, BoardMapper boardMapper) {
+    private final UserRepository userRepository;
+
+    public BoardService(BoardRepository boardRepository, BoardMapper boardMapper, UserRepository userRepository) {
         this.boardRepository = boardRepository;
         this.boardMapper = boardMapper;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -68,6 +73,12 @@ public class BoardService {
         return boardRepository
             .findById(boardDTO.getId())
             .map(existingBoard -> {
+                // Las relaciones se asignan acá: el mapper generado le cambiaría el id a la fila anterior
+                Optional.ofNullable(boardDTO.getOwner())
+                    .map(UserDTO::getId)
+                    .map(userRepository::getReferenceById)
+                    .ifPresent(existingBoard::setOwner);
+                boardDTO.setOwner(null);
                 boardMapper.partialUpdate(existingBoard, boardDTO);
 
                 return existingBoard;

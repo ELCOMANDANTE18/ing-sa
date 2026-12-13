@@ -2,7 +2,9 @@ package com.isa.kanban.service;
 
 import com.isa.kanban.domain.BoardColumn;
 import com.isa.kanban.repository.BoardColumnRepository;
+import com.isa.kanban.repository.BoardRepository;
 import com.isa.kanban.service.dto.BoardColumnDTO;
+import com.isa.kanban.service.dto.BoardDTO;
 import com.isa.kanban.service.mapper.BoardColumnMapper;
 import java.util.LinkedList;
 import java.util.List;
@@ -28,9 +30,16 @@ public class BoardColumnService {
 
     private final BoardColumnMapper boardColumnMapper;
 
-    public BoardColumnService(BoardColumnRepository boardColumnRepository, BoardColumnMapper boardColumnMapper) {
+    private final BoardRepository boardRepository;
+
+    public BoardColumnService(
+        BoardColumnRepository boardColumnRepository,
+        BoardColumnMapper boardColumnMapper,
+        BoardRepository boardRepository
+    ) {
         this.boardColumnRepository = boardColumnRepository;
         this.boardColumnMapper = boardColumnMapper;
+        this.boardRepository = boardRepository;
     }
 
     /**
@@ -71,6 +80,12 @@ public class BoardColumnService {
         return boardColumnRepository
             .findById(boardColumnDTO.getId())
             .map(existingBoardColumn -> {
+                // Las relaciones se asignan acá: el mapper generado le cambiaría el id a la fila anterior
+                Optional.ofNullable(boardColumnDTO.getBoard())
+                    .map(BoardDTO::getId)
+                    .map(boardRepository::getReferenceById)
+                    .ifPresent(existingBoardColumn::setBoard);
+                boardColumnDTO.setBoard(null);
                 boardColumnMapper.partialUpdate(existingBoardColumn, boardColumnDTO);
 
                 return existingBoardColumn;

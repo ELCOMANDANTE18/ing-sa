@@ -5,8 +5,10 @@ import com.isa.kanban.domain.Task;
 import com.isa.kanban.repository.BoardColumnRepository;
 import com.isa.kanban.repository.BoardRepository;
 import com.isa.kanban.repository.TaskRepository;
+import com.isa.kanban.repository.UserRepository;
 import com.isa.kanban.service.dto.BoardColumnDTO;
 import com.isa.kanban.service.dto.TaskDTO;
+import com.isa.kanban.service.dto.UserDTO;
 import com.isa.kanban.service.mapper.TaskMapper;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -33,16 +35,20 @@ public class TaskService {
 
     private final BoardRepository boardRepository;
 
+    private final UserRepository userRepository;
+
     public TaskService(
         TaskRepository taskRepository,
         TaskMapper taskMapper,
         BoardColumnRepository boardColumnRepository,
-        BoardRepository boardRepository
+        BoardRepository boardRepository,
+        UserRepository userRepository
     ) {
         this.taskRepository = taskRepository;
         this.taskMapper = taskMapper;
         this.boardColumnRepository = boardColumnRepository;
         this.boardRepository = boardRepository;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -87,8 +93,13 @@ public class TaskService {
             .findById(taskDTO.getId())
             .map(existingTask -> {
                 enteringColumn(taskDTO.getColumn(), existingTask.getColumn().getId()).ifPresent(existingTask::setColumn);
-                // La columna ya quedó asignada: el mapper generado le cambiaría el id a la columna anterior
+                // Las relaciones se asignan acá: el mapper generado le cambiaría el id a la fila anterior
                 taskDTO.setColumn(null);
+                Optional.ofNullable(taskDTO.getAssignee())
+                    .map(UserDTO::getId)
+                    .map(userRepository::getReferenceById)
+                    .ifPresent(existingTask::setAssignee);
+                taskDTO.setAssignee(null);
                 taskMapper.partialUpdate(existingTask, taskDTO);
 
                 return existingTask;
