@@ -18,11 +18,13 @@ import { AuthService } from '../../core/auth.service';
 import { KanbanApi } from '../../core/kanban-api.service';
 import type { Board } from '../../core/models';
 import { Notify } from '../../core/notify.service';
+import { OfflineBannerComponent } from '../../core/offline-banner.component';
 
 @Component({
   selector: 'app-boards',
   templateUrl: './boards.page.html',
   imports: [
+    OfflineBannerComponent,
     RouterLink,
     IonHeader,
     IonToolbar,

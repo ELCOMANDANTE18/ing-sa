@@ -23,15 +23,18 @@ import {
 } from '@ionic/angular';
 import { switchMap } from 'rxjs';
 
+import { Connection } from '../../core/connection.service';
 import { KanbanApi } from '../../core/kanban-api.service';
 import type { BoardColumn, Priority, Task, TaskComment } from '../../core/models';
 import { PRIORITIES } from '../../core/models';
 import { Notify } from '../../core/notify.service';
+import { OfflineBannerComponent } from '../../core/offline-banner.component';
 
 @Component({
   selector: 'app-task',
   templateUrl: './task.page.html',
   imports: [
+    OfflineBannerComponent,
     DatePipe,
     FormsModule,
     ReactiveFormsModule,
@@ -54,6 +57,7 @@ import { Notify } from '../../core/notify.service';
   ],
 })
 export class TaskPage implements ViewWillEnter {
+  readonly connection = inject(Connection);
   readonly taskId = input.required({ transform: numberAttribute });
 
   private readonly api = inject(KanbanApi);
@@ -81,7 +85,7 @@ export class TaskPage implements ViewWillEnter {
   save(): void {
     const task = this.task();
     const { title, description, priority, dueDate } = this.form.getRawValue();
-    if (!task || this.form.invalid || !title || !priority) {
+    if (!this.connection.online() || !task || this.form.invalid || !title || !priority) {
       return;
     }
     this.api
@@ -118,7 +122,7 @@ export class TaskPage implements ViewWillEnter {
 
   addComment(): void {
     const content = this.newComment().trim();
-    if (!content) {
+    if (!content || !this.connection.online()) {
       return;
     }
     this.api.addComment(this.taskId(), content).subscribe({

@@ -5,6 +5,7 @@
     </ion-buttons>
     <ion-title>Tarea</ion-title>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content class="ion-padding">
@@ -17,7 +18,11 @@
     @if (current.overdue) {
     <ion-badge color="danger" slot="end">Vencida</ion-badge>
     }
-    <ion-button slot="end" (click)="chooseColumn()" [disabled]="columns().length < 2" data-test="move"
+    <ion-button
+      slot="end"
+      (click)="chooseColumn()"
+      [disabled]="columns().length < 2 || !connection.online()"
+      data-test="move"
       >Mover a…</ion-button
     >
   </ion-item>
@@ -46,7 +51,9 @@
         <ion-input label="Vence" labelPlacement="stacked" type="date" formControlName="dueDate"></ion-input>
       </ion-item>
     </ion-list>
-    <ion-button type="submit" expand="block" [disabled]="form.invalid || form.pristine">Guardar cambios</ion-button>
+    <ion-button type="submit" expand="block" [disabled]="form.invalid || form.pristine || !connection.online()"
+      >Guardar cambios</ion-button
+    >
   </form>
 
   <ion-list>
@@ -70,7 +77,9 @@
         (ngModelChange)="newComment.set($event)"
         [maxlength]="2000"
       ></ion-input>
-      <ion-button slot="end" (click)="addComment()" [disabled]="!newComment().trim()">Enviar</ion-button>
+      <ion-button slot="end" (click)="addComment()" [disabled]="!newComment().trim() || !connection.online()"
+        >Enviar</ion-button
+      >
     </ion-item>
   </ion-list>
   }

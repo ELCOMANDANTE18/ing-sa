@@ -2,6 +2,7 @@
   <ion-toolbar color="primary">
     <ion-title>Kanban</ion-title>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content class="ion-padding">
@@ -32,6 +33,8 @@
     </ion-text>
     }
 
-    <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="form.invalid">Ingresar</ion-button>
+    <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="form.invalid || !connection.online()"
+      >Ingresar</ion-button
+    >
   </form>
 </ion-content>

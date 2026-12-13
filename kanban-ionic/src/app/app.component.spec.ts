@@ -6,6 +6,7 @@ import { Router, provideRouter } from '@angular/router';
 import { environment } from '../environments/environment';
 
 import { authInterceptor } from './core/auth.interceptor';
+import { Connection } from './core/connection.service';
 import { errorMessage } from './core/errors';
 
 describe('autenticación y errores', () => {
@@ -48,5 +49,21 @@ describe('autenticación y errores', () => {
       detail,
     );
     expect(errorMessage(new HttpErrorResponse({ status: 0 }))).toBe('No hay conexión con el servidor');
+  });
+});
+
+describe('modo sin conexión', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('sigue los eventos online y offline del navegador', () => {
+    const connection = TestBed.inject(Connection);
+    window.dispatchEvent(new Event('offline'));
+    expect(connection.online()).toBe(false);
+    window.dispatchEvent(new Event('online'));
+    expect(connection.online()).toBe(true);
+  });
+
+  it('trata el 504 del service worker como falta de conexión', () => {
+    expect(errorMessage(new HttpErrorResponse({ status: 504 }))).toBe('No hay conexión con el servidor');
   });
 });

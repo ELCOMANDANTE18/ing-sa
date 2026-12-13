@@ -20,16 +20,19 @@ import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 import { forkJoin } from 'rxjs';
 
+import { Connection } from '../../core/connection.service';
 import { KanbanApi } from '../../core/kanban-api.service';
 import type { BoardColumn, Task } from '../../core/models';
 import { PRIORITIES } from '../../core/models';
 import { Notify } from '../../core/notify.service';
+import { OfflineBannerComponent } from '../../core/offline-banner.component';
 
 @Component({
   selector: 'app-board',
   templateUrl: './board.page.html',
   styleUrls: ['./board.page.scss'],
   imports: [
+    OfflineBannerComponent,
     RouterLink,
     IonHeader,
     IonToolbar,
@@ -47,6 +50,7 @@ import { Notify } from '../../core/notify.service';
   ],
 })
 export class BoardPage implements ViewWillEnter {
+  readonly connection = inject(Connection);
   readonly boardId = input.required({ transform: numberAttribute });
 
   private readonly api = inject(KanbanApi);

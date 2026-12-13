@@ -5,7 +5,8 @@ export function errorMessage(error: unknown): string {
   if (!(error instanceof HttpErrorResponse)) {
     return 'Ocurrió un error inesperado';
   }
-  if (error.status === 0) {
+  // Sin red, el service worker responde 504 si no tiene una copia guardada
+  if (error.status === 0 || error.status === 504) {
     return 'No hay conexión con el servidor';
   }
   // Las reglas propias (límite WIP, mover a otro tablero) explican el motivo en "detail"

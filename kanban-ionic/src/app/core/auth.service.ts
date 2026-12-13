@@ -5,6 +5,8 @@ import { map, tap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
+import { clearApiCache } from './api-cache';
+
 const TOKEN_KEY = 'kanban-token';
 
 @Injectable({ providedIn: 'root' })
@@ -26,5 +28,6 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
+    void clearApiCache();
   }
 }

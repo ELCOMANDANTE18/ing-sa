@@ -19,15 +19,18 @@ import {
 } from '@ionic/angular';
 import { switchMap } from 'rxjs';
 
+import { Connection } from '../../core/connection.service';
 import { KanbanApi } from '../../core/kanban-api.service';
 import type { BoardColumn, Priority } from '../../core/models';
 import { PRIORITIES } from '../../core/models';
 import { Notify } from '../../core/notify.service';
+import { OfflineBannerComponent } from '../../core/offline-banner.component';
 
 @Component({
   selector: 'app-new-task',
   templateUrl: './new-task.page.html',
   imports: [
+    OfflineBannerComponent,
     ReactiveFormsModule,
     IonHeader,
     IonToolbar,
@@ -45,6 +48,7 @@ import { Notify } from '../../core/notify.service';
   ],
 })
 export class NewTaskPage implements ViewWillEnter {
+  readonly connection = inject(Connection);
   readonly boardId = input.required({ transform: numberAttribute });
 
   private readonly api = inject(KanbanApi);
@@ -75,7 +79,7 @@ export class NewTaskPage implements ViewWillEnter {
 
   save(): void {
     const { title, description, priority, columnId, dueDate } = this.form.getRawValue();
-    if (this.form.invalid || !title || !priority || columnId === null) {
+    if (!this.connection.online() || this.form.invalid || !title || !priority || columnId === null) {
       return;
     }
     this.saving.set(true);

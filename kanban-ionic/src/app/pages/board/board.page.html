@@ -5,6 +5,7 @@
     </ion-buttons>
     <ion-title>{{ name() }}</ion-title>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content>
@@ -36,7 +37,11 @@
   </div>
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button [routerLink]="['/boards', boardId(), 'new-task']" aria-label="Crear tarea">
+    <ion-fab-button
+      [routerLink]="['/boards', boardId(), 'new-task']"
+      [disabled]="!connection.online()"
+      aria-label="Crear tarea"
+    >
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>

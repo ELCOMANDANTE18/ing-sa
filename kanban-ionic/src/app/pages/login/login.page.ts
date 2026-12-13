@@ -14,12 +14,15 @@ import {
 } from '@ionic/angular';
 
 import { AuthService } from '../../core/auth.service';
+import { Connection } from '../../core/connection.service';
 import { errorMessage } from '../../core/errors';
+import { OfflineBannerComponent } from '../../core/offline-banner.component';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   imports: [
+    OfflineBannerComponent,
     ReactiveFormsModule,
     IonHeader,
     IonToolbar,
@@ -33,6 +36,7 @@ import { errorMessage } from '../../core/errors';
   ],
 })
 export class LoginPage {
+  readonly connection = inject(Connection);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -43,7 +47,7 @@ export class LoginPage {
   readonly error = signal('');
 
   login(): void {
-    if (this.form.invalid) {
+    if (this.form.invalid || !this.connection.online()) {
       return;
     }
     const { username, password } = this.form.getRawValue();
