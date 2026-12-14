@@ -1,15 +1,15 @@
 # Checklist de validación
 
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
-Última revisión: 2026-12-13 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
+Última revisión: 2026-12-14 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
-**Resumen:** 10 de 12 pasos completos · requisitos de la cátedra: 7 de 8.
+**Resumen:** 12 de 12 pasos completos · requisitos de la cátedra: 8 de 8.
 
 ---
 
-## Dónde quedamos (cierre del 2026-12-13)
+## Dónde quedamos (cierre del 2026-12-14)
 
-Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
+Entrega completa y subida a `main`. Entrega: jueves 2026-12-17. Queda preparar la defensa.
 
 ### Hecho
 
@@ -25,18 +25,8 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 | 07   | Logs con ELK y dashboard de Kibana                               | `paso-07` |
 | 08   | App Ionic y comentarios por tarea (`/api/tasks/{id}/comments`)   | `paso-08` |
 | 09   | PWA: la app Ionic abre y muestra el tablero sin conexión         | `paso-09` |
-
-### Falta (entrega: jueves 2026-12-17)
-
-Solo publicar la imagen en DockerHub. El resto de los pasos 10 y 11 está hecho y subido.
-
-1. `docker compose -f docker/jenkins.yml up -d --wait` y entrar a <http://localhost:8081> (`admin`, clave en `docker/.env`).
-2. Crear en DockerHub un token _Read & Write_ y cargarlo en Jenkins como `dockerhub-credentials` (usuario `elvictorbgimenez`, [paso 10](paso-10-jenkins.md) §3).
-3. Correr el job `kanban` (_Build Now_) y revisar que `elvictorbgimenez/kanban` quede público.
-4. Guardar las capturas `docs/capturas/jenkins-pipeline.png` y `docs/capturas/dockerhub.png`.
-5. Cerrar: verificación real en el paso 10, tildar el requisito 8, actualizar README, plan e índice, y tags `paso-10` y `paso-11`.
-
-Si el job arranca solo antes de cargar la credencial, falla en la etapa _Docker image_: es esperable.
+| 10   | Jenkins y publicación en DockerHub                               | `paso-10` |
+| 11   | README, capturas, prueba desde cero y alerta de logins fallidos  | `paso-11` |
 
 ### A revisar antes de entregar
 
@@ -153,16 +143,16 @@ Los contenedores del proyecto quedaron detenidos; los datos siguen en los volúm
 | --- | ------------------------------------------------------------------------------- | ------------------------------------ |
 | [x] | `docker/jenkins.yml` levanta Jenkins                                            | UI en `:8081` o puerto definido      |
 | [x] | `Jenkinsfile`: checkout, tests + `junit`, build prod, Jib                       | revisión del archivo                 |
-| [ ] | Credenciales `dockerhub-credentials` en Jenkins, no en el repo                  | `grep -ri dockerhub` sin secretos    |
-| [ ] | **Criterio:** `git push` dispara el pipeline y publica `usuario/kanban:<build>` | pipeline verde + imagen en DockerHub |
+| [x] | Credenciales `dockerhub-credentials` en Jenkins, no en el repo                  | `grep -ri dockerhub` sin secretos    |
+| [x] | **Criterio:** `git push` dispara el pipeline y publica `usuario/kanban:<build>` | pipeline verde + imagen en DockerHub |
 
 ## C. Entregables finales (consigna §11) · paso 11
 
 | ✔  | Ítem                                                                                         |
 | --- | -------------------------------------------------------------------------------------------- |
 | [x] | `README` con cómo levantar todo, credenciales de prueba y URLs                               |
-| [ ] | Captura: pipeline verde                                                                      |
-| [ ] | Captura: imagen en DockerHub                                                                 |
+| [x] | Captura: pipeline verde                                                                      |
+| [x] | Captura: imagen en DockerHub                                                                 |
 | [x] | Captura: dashboard de Kibana                                                                 |
 | [x] | Captura: app Ionic offline                                                                   |
 | [x] | Captura: corrida de Cypress                                                                  |

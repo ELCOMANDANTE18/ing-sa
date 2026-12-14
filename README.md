@@ -3,7 +3,7 @@
 Kanban con tableros de columnas configurables y límite WIP.
 Universidad de Mendoza · JHipster 8 + Ionic/PWA + Docker + ELK + Jenkins.
 
-> Estado: falta publicar la imagen en DockerHub (paso 10) y cerrar la entrega (paso 11). Avance en [`docs/PLAN.md`](docs/PLAN.md).
+> Estado: entrega completa. Imagen publicada en [`elvictorbgimenez/kanban`](https://hub.docker.com/r/elvictorbgimenez/kanban). Avance en [`docs/PLAN.md`](docs/PLAN.md).
 
 | Componente            | Dónde                                                        |
 | --------------------- | ------------------------------------------------------------ |
@@ -40,6 +40,12 @@ Completar en `docker/.env` (no se versiona):
 ```bash
 ./mvnw -Pprod -DskipTests clean package jib:dockerBuild   # construir la imagen de la app
 docker compose -f docker/app.yml up -d --wait             # Postgres, app e Ionic
+```
+
+Para usar la imagen publicada en lugar de construirla:
+
+```bash
+KANBAN_IMAGE=elvictorbgimenez/kanban docker compose -f docker/app.yml up -d --wait
 ```
 
 Web en <http://localhost:8080> y app móvil en <http://localhost:8100>. Usuario de prueba: `admin` / `admin`.

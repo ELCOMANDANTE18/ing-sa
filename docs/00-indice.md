@@ -16,7 +16,7 @@ Cada paso: **teoría** (resumen de la clase) → **implementación** → **verif
 | 07   | C7 (gestión de logs)                 | [ELK y dashboard Kibana](paso-07-logs-elk.md)                                             | 5    | ✅ hecho |
 | 08   | Ionic                                | [App Ionic consumiendo la API](paso-08-ionic.md)                                          | 6    | ✅ hecho |
 | 09   | C6 (PWA)                             | [Service worker y modo offline](paso-09-pwa.md)                                           | 7    | ✅ hecho |
-| 10   | C10 (CD y DevSecOps)                 | [Jenkinsfile y publicación en DockerHub](paso-10-jenkins.md)                              | 8    | en curso |
-| 11   | —                                    | [README, capturas y prueba desde cero](paso-11-cierre.md)                                 | —    | en curso |
+| 10   | C10 (CD y DevSecOps)                 | [Jenkinsfile y publicación en DockerHub](paso-10-jenkins.md)                              | 8    | ✅ hecho |
+| 11   | —                                    | [README, capturas y prueba desde cero](paso-11-cierre.md)                                 | —    | ✅ hecho |
 
 > Asignación de clases por nombre de archivo; se confirma al leer cada PDF.

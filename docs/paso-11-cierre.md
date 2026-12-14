@@ -71,3 +71,7 @@ Los cuatro servicios ahora asignan la referencia antes de usar el mapper (la col
 Lo cubre `PatchRelationshipIT` (7 casos). Total: 73 unitarios y 244 de integración, sin fallos.
 
 Con `PATCH` no se puede quitar un asignado: un campo vacío se ignora. Para eso está `PUT`.
+
+## 5. Capturas de la publicación (2026-12-14)
+
+El pipeline y la imagen en DockerHub están en el [paso 10](paso-10-jenkins.md) §4. Con eso quedan los entregables completos.

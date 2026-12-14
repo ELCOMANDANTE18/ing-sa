@@ -80,7 +80,19 @@ Con una instancia de prueba de Jenkins, una copia local del repo y un registro l
 | Token en el log                         | no aparece                                              |
 | Reiniciar Jenkins                       | la revisión cada 5 minutos se mantiene                  |
 
-**Falta** probar contra GitHub y DockerHub reales.
+### Contra GitHub y DockerHub (2026-12-14)
+
+| Prueba                                       | Resultado                                                        |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| Build sin la credencial cargada (#1)         | falla en _Docker image_; no publica                              |
+| `git push` a `main`, sin tocar Jenkins       | build #2 solo, en menos de 5 minutos; las cuatro etapas en verde |
+| Tests en el reporte JUnit                    | 73, sin fallos                                                   |
+| Imagen en DockerHub                          | `elvictorbgimenez/kanban` pública, etiquetas `2` y `latest`      |
+| Bajar la imagen sin sesión y levantar la app | `/management/health` → `UP` y login 200                          |
+
+![Pipeline en Jenkins](capturas/jenkins-pipeline.png)
+
+![Imagen en DockerHub](capturas/dockerhub.png)
 
 ## 5. Límites
 
