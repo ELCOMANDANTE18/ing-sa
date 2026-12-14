@@ -40,6 +40,8 @@ services:
     environment:
       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
       TELEMETRY_OPTIN: 'false'
+      # Las reglas de alerta guardan datos cifrados y exigen una clave propia (32 caracteres o más)
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${KIBANA_ENCRYPTION_KEY:?completar en docker/.env}
     ports:
       - 127.0.0.1:5601:5601
     depends_on:

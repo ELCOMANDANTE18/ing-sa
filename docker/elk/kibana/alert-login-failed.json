@@ -1,0 +1,33 @@
+{
+  "name": "Kanban - Logins fallidos repetidos",
+  "rule_type_id": ".es-query",
+  "consumer": "stackAlerts",
+  "schedule": { "interval": "1m" },
+  "params": {
+    "searchType": "esQuery",
+    "index": ["kanban-logs-*"],
+    "timeField": "@timestamp",
+    "esQuery": "{\"query\":{\"term\":{\"kanban.event\":\"LOGIN_FAILED\"}}}",
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "kanban.user",
+    "termSize": 10,
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [5],
+    "thresholdComparator": ">",
+    "size": 0,
+    "excludeHitsFromPreviousRun": false
+  },
+  "actions": [
+    {
+      "group": "query matched",
+      "id": "6f1c9a52-3b7e-4d1a-9c55-0a6f2b8e4d11",
+      "params": {
+        "level": "warn",
+        "message": "Posible fuerza bruta: {{context.value}} logins fallidos del usuario {{alert.id}} en 5 minutos"
+      },
+      "frequency": { "notify_when": "onActionGroupChange", "throttle": null, "summary": false }
+    }
+  ]
+}
