@@ -33,6 +33,7 @@ Completar en `docker/.env` (no se versiona):
 | `JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET` | `openssl rand -base64 64 \| tr -d '\n'` |
 | `POSTGRES_PASSWORD`                                  | `openssl rand -hex 24`                  |
 | `JENKINS_ADMIN_PASSWORD`                             | `openssl rand -hex 16`                  |
+| `KIBANA_ENCRYPTION_KEY`                              | `openssl rand -hex 32`                  |
 
 ## 2. Levantar con Docker
 

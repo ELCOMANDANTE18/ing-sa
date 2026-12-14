@@ -26,10 +26,17 @@ Todo lo hecho está en `main` en GitHub. El próximo es el **paso 10**.
 | 08   | App Ionic y comentarios por tarea (`/api/tasks/{id}/comments`)   | `paso-08` |
 | 09   | PWA: la app Ionic abre y muestra el tablero sin conexión         | `paso-09` |
 
-### Falta
+### Falta (entrega: jueves 2026-12-17)
 
-1. **Paso 10 — Jenkins y DockerHub** (requisito 8): los archivos están y el pipeline pasó contra un registro local. **Falta** crear el token en DockerHub, cargarlo en Jenkins como `dockerhub-credentials` y correr el job ([paso 10](paso-10-jenkins.md)).
-2. **Paso 11 — Cierre:** solo faltan las capturas del pipeline y de DockerHub ([paso 11](paso-11-cierre.md)).
+Solo publicar la imagen en DockerHub. El resto de los pasos 10 y 11 está hecho y subido.
+
+1. `docker compose -f docker/jenkins.yml up -d --wait` y entrar a <http://localhost:8081> (`admin`, clave en `docker/.env`).
+2. Crear en DockerHub un token _Read & Write_ y cargarlo en Jenkins como `dockerhub-credentials` (usuario `elvictorbgimenez`, [paso 10](paso-10-jenkins.md) §3).
+3. Correr el job `kanban` (_Build Now_) y revisar que `elvictorbgimenez/kanban` quede público.
+4. Guardar las capturas `docs/capturas/jenkins-pipeline.png` y `docs/capturas/dockerhub.png`.
+5. Cerrar: verificación real en el paso 10, tildar el requisito 8, actualizar README, plan e índice, y tags `paso-10` y `paso-11`.
+
+Si el job arranca solo antes de cargar la credencial, falla en la etapa _Docker image_: es esperable.
 
 ### A revisar antes de entregar
 

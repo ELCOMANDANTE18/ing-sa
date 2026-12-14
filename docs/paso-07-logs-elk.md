@@ -54,7 +54,36 @@ En Kibana: **Dashboards → Kanban - Logs**. Mover una tarea y ver el evento en 
 
 ![Dashboard de Kibana](capturas/kibana-dashboard.png)
 
-## 5. Seguridad: límites de esta configuración
+## 5. Alerta de logins fallidos (2026-12-14)
+
+Muchas claves equivocadas seguidas indican un intento de fuerza bruta (OWASP A09:2025, registro y alerta).
+
+```
+clave mala ──> LOGIN_FAILED user=admin ──> Logstash (kanban.event, kanban.user) ──> regla de Kibana cada 1 min
+```
+
+| Archivo                                     | Contenido                                                          |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| `security/LoginFailureLogger.java`          | Escucha el evento de credenciales incorrectas de Spring Security   |
+| `docker/elk/logstash/pipeline/kanban.conf`  | Separa el usuario                                                  |
+| `docker/elk/kibana/alert-login-failed.json` | Más de 5 fallos del mismo usuario en 5 minutos                     |
+| `docker/elk/kibana/setup.sh`                | Crea la regla y el conector _Server log_                           |
+| `docker/elk.yml`                            | `KIBANA_ENCRYPTION_KEY` (en `docker/.env`): sin ella no hay reglas |
+
+La contraseña no se registra, y al usuario se le quitan espacios y saltos de línea para que no pueda falsear el log.
+
+**Probarla:** ingresar 6 veces con clave equivocada y esperar uno o dos minutos. Se ve en **Stack Management → Rules** y en `docker logs kanban-elk-kibana-1`.
+
+| Prueba                             | Resultado                         |
+| ---------------------------------- | --------------------------------- |
+| Tests nuevos (`LoginFailureLogIT`) | 4, sin fallos                     |
+| Tests del backend                  | 73 unitarios y 248 de integración |
+| 5 claves equivocadas               | la regla queda en `ok`            |
+| La sexta, desde la app Ionic       | `active` en menos de 2 minutos    |
+
+**Límites:** cuenta por usuario, no por IP (detrás de nginx la app ve la IP del proxy), así que no detecta un intento por usuario sobre muchos usuarios. El aviso queda en el log de Kibana; no manda correo. No bloquea la cuenta.
+
+## 6. Seguridad: límites de esta configuración
 
 - **Elasticsearch y Kibana sin autenticación** (`xpack.security` desactivado). Los puertos se publican solo en `127.0.0.1`. No sirve para un servidor compartido o público.
 - **Filebeat tiene acceso amplio a la máquina:** corre como root, sin confinamiento SELinux y con el socket de Docker (aunque se monte `:ro`, permite usar la API de Docker). Lee los archivos de log de todos los contenedores y descarta los que no tienen la etiqueta.
