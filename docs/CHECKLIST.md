@@ -1,7 +1,7 @@
 # Checklist de validación
 
 Cómo se usa: un ítem se tilda **solo si se pudo comprobar** con el comando o prueba de la columna "Cómo se valida".
-Última revisión: 2026-12-14 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
+Última revisión: 2026-12-15 · Detalle de pasos en [`PLAN.md`](PLAN.md) · Consigna en [`CONSIGNA.md`](CONSIGNA.md).
 
 **Resumen:** 12 de 12 pasos completos · requisitos de la cátedra: 8 de 8.
 
@@ -27,6 +27,20 @@ Entrega completa y subida a `main`. Entrega: jueves 2026-12-17. Queda preparar l
 | 09   | PWA: la app Ionic abre y muestra el tablero sin conexión         | `paso-09` |
 | 10   | Jenkins y publicación en DockerHub                               | `paso-10` |
 | 11   | README, capturas, prueba desde cero y alerta de logins fallidos  | `paso-11` |
+
+### Verificación completa (2026-12-15)
+
+| Prueba                                          | Resultado                           |
+| ----------------------------------------------- | ----------------------------------- |
+| `./mvnw -P-webapp verify`                       | 73 unitarios y 248 de integración   |
+| `npm test` (web, con lint)                      | 499 tests, sin fallos               |
+| `npm test` y `npm run lint` en `kanban-ionic/`  | 5 tests, sin fallos                 |
+| `npm run e2e:headless`                          | 75 pasan, 4 omitidos por JHipster   |
+| Mover a una columna llena                       | `400` con el mensaje del límite WIP |
+| Mover una tarea → `TASK_MOVED` en Elasticsearch | 9 segundos                          |
+| 6 logins fallidos → alerta de Kibana            | `active` en 50 segundos             |
+| PWA en Chromium, servidor apagado, recargar     | se ve el tablero y el aviso         |
+| Jenkins, build #3                               | verde, publicó `3` y `latest`       |
 
 ### A revisar antes de entregar
 
