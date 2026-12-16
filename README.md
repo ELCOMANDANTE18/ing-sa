@@ -37,6 +37,16 @@ Completar en `docker/.env` (no se versiona):
 
 ## 2. Levantar con Docker
 
+Atajos, con `docker/.env` ya completo:
+
+```bash
+scripts/iniciar.sh                # Postgres, app e Ionic (--construir, --elk, --jenkins, --todo)
+scripts/dev.sh                    # modo desarrollo: Postgres, backend, web e Ionic
+scripts/detener.sh                # detiene todo, sin borrar datos
+```
+
+A mano:
+
 ```bash
 ./mvnw -Pprod -DskipTests clean package jib:dockerBuild   # construir la imagen de la app
 docker compose -f docker/app.yml up -d --wait             # Postgres, app e Ionic
