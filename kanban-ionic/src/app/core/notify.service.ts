@@ -12,6 +12,11 @@ export class Notify {
     await this.show(message, 'success', 2000);
   }
 
+  /** Aviso de validación del formulario, con el texto ya armado. */
+  async warning(message: string): Promise<void> {
+    await this.show(message, 'warning', 3000);
+  }
+
   async error(error: unknown): Promise<void> {
     await this.show(errorMessage(error), 'danger', 4000);
   }

@@ -5,7 +5,7 @@ import { map } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
-import type { Board, BoardColumn, NewTask, Task, TaskComment } from './models';
+import type { Board, BoardColumn, NewBoard, NewColumn, NewTask, Task, TaskComment } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class KanbanApi {
@@ -18,6 +18,14 @@ export class KanbanApi {
 
   board(id: number): Observable<Board> {
     return this.http.get<Board>(`${this.api}/boards/${id}`);
+  }
+
+  createBoard(board: NewBoard): Observable<Board> {
+    return this.http.post<Board>(`${this.api}/boards`, board);
+  }
+
+  createColumn(column: NewColumn): Observable<BoardColumn> {
+    return this.http.post<BoardColumn>(`${this.api}/board-columns`, column);
   }
 
   /** La API no filtra columnas por tablero: se filtran acá. */

@@ -4,6 +4,11 @@
       <ion-back-button defaultHref="/boards" text=""></ion-back-button>
     </ion-buttons>
     <ion-title>{{ name() }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="newColumn()" [disabled]="!connection.online()" data-test="new-column">
+        Nueva columna
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
   <app-offline-banner></app-offline-banner>
 </ion-header>
@@ -33,13 +38,15 @@
       <p class="empty">Sin tareas</p>
       }
     </section>
+    } @empty {
+    <p class="empty-board">Este tablero no tiene columnas. Creá la primera con "Nueva columna".</p>
     }
   </div>
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
     <ion-fab-button
       [routerLink]="['/boards', boardId(), 'new-task']"
-      [disabled]="!connection.online()"
+      [disabled]="!connection.online() || columns().length === 0"
       aria-label="Crear tarea"
     >
       <ion-icon name="add"></ion-icon>

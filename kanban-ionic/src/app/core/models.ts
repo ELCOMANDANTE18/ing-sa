@@ -13,12 +13,25 @@ export interface Board {
   description?: string | null;
 }
 
+export interface NewBoard {
+  name: string;
+  description?: string | null;
+  createdAt: string;
+}
+
 export interface BoardColumn {
   id: number;
   name: string;
   position: number;
   wipLimit?: number | null;
   board?: { id: number; name?: string };
+}
+
+export interface NewColumn {
+  name: string;
+  position: number;
+  wipLimit?: number | null;
+  board: { id: number };
 }
 
 export interface Task {
