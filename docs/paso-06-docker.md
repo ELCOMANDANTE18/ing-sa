@@ -30,7 +30,7 @@ Decisiones:
 - **Tags fijos**, sin `latest`. La versión sale de `pom.xml`.
 - **Base 21 sobre Ubuntu 24.04**, el mismo Java que en desarrollo; la generada usaba Java 17 sobre Ubuntu 20.04.
 - **Postgres no publica puerto:** solo la app lo ve, por la red de Compose. La app se publica en `127.0.0.1:8080`.
-- **Contextos `prod,seed`:** carga el tablero "Demo" sin datos aleatorios.
+- **Contextos `prod,seed`:** carga el tablero "Demo" sin datos aleatorios. Desde 2026-12-17 también trae 9 tareas, 4 etiquetas y 5 comentarios de ejemplo (`20261217120000_seed_demo_tasks.xml`, solo PostgreSQL, con fechas relativas a hoy), para ver la app con contenido; "En curso" queda en su límite WIP.
 - `src/main/docker/` es lo generado por JHipster; se sigue usando su `postgresql.yml` para desarrollar.
 
 ## 3. Cómo levantarlo
