@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Contenido de ejemplo para el tablero "Demo" (RN-6), para ver la app con datos.
+        Contexto seed (el que usa docker/app.yml). Solo PostgreSQL: las fechas son relativas a hoy,
+        así siempre hay tareas vencidas y por vencer (RN-4). "En curso" queda justo en su límite WIP de 3.
+        Es un changeSet aparte para no modificar el del tablero Demo, que ya está aplicado.
+    -->
+    <changeSet id="20261217120000-1" author="kanban" context="seed" dbms="postgresql">
+        <insert tableName="tag">
+            <column name="id" valueNumeric="301"/>
+            <column name="name" value="backend"/>
+            <column name="color" value="#3B82F6"/>
+        </insert>
+        <insert tableName="tag">
+            <column name="id" valueNumeric="302"/>
+            <column name="name" value="frontend"/>
+            <column name="color" value="#10B981"/>
+        </insert>
+        <insert tableName="tag">
+            <column name="id" valueNumeric="303"/>
+            <column name="name" value="devops"/>
+            <column name="color" value="#F59E0B"/>
+        </insert>
+        <insert tableName="tag">
+            <column name="id" valueNumeric="304"/>
+            <column name="name" value="bug"/>
+            <column name="color" value="#EF4444"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="201"/>
+            <column name="title" value="Definir el alcance del TP"/>
+            <column name="description" value="Acordar qué entra en la entrega y qué queda como extra."/>
+            <column name="priority" value="MEDIUM"/>
+            <column name="due_date" valueComputed="CURRENT_DATE + 5"/>
+            <column name="position" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="2"/>
+            <column name="column_id" valueNumeric="101"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="201"/>
+            <column name="tag_id" valueNumeric="301"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="202"/>
+            <column name="title" value="Diseñar la pantalla de login"/>
+            <column name="description" value="Mockup de la app Ionic: usuario, contraseña y mensajes de error."/>
+            <column name="priority" value="LOW"/>
+            <column name="position" valueNumeric="1"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="2"/>
+            <column name="column_id" valueNumeric="101"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="202"/>
+            <column name="tag_id" valueNumeric="302"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="203"/>
+            <column name="title" value="Armar alertas en Kibana"/>
+            <column name="description" value="Aviso cuando un tablero supera el límite WIP varias veces seguidas."/>
+            <column name="priority" value="HIGH"/>
+            <column name="due_date" valueComputed="CURRENT_DATE - 2"/>
+            <column name="position" valueNumeric="2"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="1"/>
+            <column name="column_id" valueNumeric="101"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="203"/>
+            <column name="tag_id" valueNumeric="303"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="204"/>
+            <column name="title" value="Implementar el movimiento de tareas"/>
+            <column name="description" value="Validar el límite WIP al mover una tarea entre columnas."/>
+            <column name="priority" value="URGENT"/>
+            <column name="due_date" valueComputed="CURRENT_DATE + 1"/>
+            <column name="position" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="1"/>
+            <column name="column_id" valueNumeric="102"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="204"/>
+            <column name="tag_id" valueNumeric="301"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="205"/>
+            <column name="title" value="Escribir tests de unidad del servicio"/>
+            <column name="description" value="Cubrir RN-1 a RN-4 con JUnit y Mockito."/>
+            <column name="priority" value="HIGH"/>
+            <column name="due_date" valueComputed="CURRENT_DATE - 1"/>
+            <column name="position" valueNumeric="1"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="2"/>
+            <column name="column_id" valueNumeric="102"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="205"/>
+            <column name="tag_id" valueNumeric="301"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="205"/>
+            <column name="tag_id" valueNumeric="304"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="206"/>
+            <column name="title" value="Configurar el pipeline en Jenkins"/>
+            <column name="description" value="Build, tests y publicación de la imagen en DockerHub."/>
+            <column name="priority" value="MEDIUM"/>
+            <column name="due_date" valueComputed="CURRENT_DATE + 3"/>
+            <column name="position" valueNumeric="2"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="1"/>
+            <column name="column_id" valueNumeric="102"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="206"/>
+            <column name="tag_id" valueNumeric="303"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="207"/>
+            <column name="title" value="Modelar las entidades en JDL"/>
+            <column name="description" value="Board, BoardColumn, Task, Comment y Tag con sus relaciones."/>
+            <column name="priority" value="HIGH"/>
+            <column name="due_date" valueComputed="CURRENT_DATE - 10"/>
+            <column name="position" valueNumeric="0"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="1"/>
+            <column name="column_id" valueNumeric="103"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="207"/>
+            <column name="tag_id" valueNumeric="301"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="208"/>
+            <column name="title" value="Publicar la imagen en DockerHub"/>
+            <column name="description" value="Imagen elvictorbgimenez/kanban publicada con Jib."/>
+            <column name="priority" value="MEDIUM"/>
+            <column name="due_date" valueComputed="CURRENT_DATE - 4"/>
+            <column name="position" valueNumeric="1"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="1"/>
+            <column name="column_id" valueNumeric="103"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="208"/>
+            <column name="tag_id" valueNumeric="303"/>
+        </insert>
+        <insert tableName="task">
+            <column name="id" valueNumeric="209"/>
+            <column name="title" value="Hacer funcionar la PWA sin conexión"/>
+            <column name="description" value="Service worker con los tableros cacheados."/>
+            <column name="priority" value="HIGH"/>
+            <column name="due_date" valueComputed="CURRENT_DATE - 6"/>
+            <column name="position" valueNumeric="2"/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '7 days'"/>
+            <column name="assignee_id" valueNumeric="2"/>
+            <column name="column_id" valueNumeric="103"/>
+        </insert>
+        <insert tableName="rel_task__tag">
+            <column name="task_id" valueNumeric="209"/>
+            <column name="tag_id" valueNumeric="302"/>
+        </insert>
+        <insert tableName="comment">
+            <column name="id" valueNumeric="401"/>
+            <column name="content" value="Falta devolver el error 409 cuando la columna llega al límite."/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '1 day'"/>
+            <column name="author_id" valueNumeric="1"/>
+            <column name="task_id" valueNumeric="204"/>
+        </insert>
+        <insert tableName="comment">
+            <column name="id" valueNumeric="402"/>
+            <column name="content" value="Lo pruebo en la app Ionic apenas esté el endpoint."/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '20 hours'"/>
+            <column name="author_id" valueNumeric="2"/>
+            <column name="task_id" valueNumeric="204"/>
+        </insert>
+        <insert tableName="comment">
+            <column name="id" valueNumeric="403"/>
+            <column name="content" value="Ya están RN-1 y RN-2; faltan los casos de tarea vencida."/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '3 hours'"/>
+            <column name="author_id" valueNumeric="2"/>
+            <column name="task_id" valueNumeric="205"/>
+        </insert>
+        <insert tableName="comment">
+            <column name="id" valueNumeric="404"/>
+            <column name="content" value="Pendiente: definir el umbral de la alerta."/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '2 days'"/>
+            <column name="author_id" valueNumeric="1"/>
+            <column name="task_id" valueNumeric="203"/>
+        </insert>
+        <insert tableName="comment">
+            <column name="id" valueNumeric="405"/>
+            <column name="content" value="Verificado con DevTools en modo Offline."/>
+            <column name="created_at" valueComputed="CURRENT_TIMESTAMP - INTERVAL '5 days'"/>
+            <column name="author_id" valueNumeric="1"/>
+            <column name="task_id" valueNumeric="209"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
